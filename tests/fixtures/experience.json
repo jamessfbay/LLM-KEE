@@ -1,0 +1,376 @@
+{
+  "snapshot": {
+    "tenant_id": "tenant-a",
+    "domain": "sec",
+    "memory_binding": "sec-experience-v1",
+    "experiences": [],
+    "snapshot_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae"
+  },
+  "handoff": {
+    "id": "handoff-1",
+    "tenant_id": "tenant-a",
+    "domain": "sec",
+    "subject_id": "subject-1",
+    "decision_id": "decision-1",
+    "episode_id": "episode-1",
+    "source_run_id": "run-1",
+    "actor_binding": {
+      "provider": "test-provider",
+      "model": "actor-v1",
+      "prompt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "toolset_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "protocol_schema_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "handoff_mode": "same_session",
+    "verdict": "pass",
+    "action_refs": [
+      "action-1"
+    ],
+    "effect_proof_refs": [
+      "effect-1"
+    ],
+    "verifier_report_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "outcome_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "evidence_refs": [
+      "evidence-1"
+    ],
+    "conclusions": [
+      "The verified internal route produced a complete report."
+    ],
+    "uncertainties": [],
+    "parent_memory_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+    "promotion_eligible": true,
+    "created_at": "2026-09-15T12:00:00Z",
+    "handoff_hash": "2a33782950e1441934ea611f6fd58a3d7ef5aa24ef08d28f2d5ee4311f8d0f2b"
+  },
+  "batch": {
+    "id": "experience_batch_8170864ae4916fb3ced06912",
+    "handoff_id": "handoff-1",
+    "tenant_id": "tenant-a",
+    "domain": "sec",
+    "memory_binding": "sec-experience-v1",
+    "candidates": [
+      {
+        "id": "experience_a4b8df8243265a3f0c29930e",
+        "handoff_id": "handoff-1",
+        "tenant_id": "tenant-a",
+        "domain": "sec",
+        "kind": "procedure",
+        "causal_status": "observed_association",
+        "condition": "For sec subject subject-1, under the verified evidence set from decision decision-1",
+        "action": "Reuse the verified internal procedure represented by action-1",
+        "expected_outcome": "The verified internal route produced a complete report.",
+        "mechanism_hypothesis": null,
+        "evidence_refs": [
+          "evidence-1"
+        ],
+        "counterexample_refs": [],
+        "applicability": {
+          "domain": "sec",
+          "subject_id": "subject-1",
+          "source_decision_id": "decision-1"
+        },
+        "invalidation_conditions": [],
+        "uncertainty": 0.25,
+        "parent_memory_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+        "status": "proposed",
+        "candidate_hash": "7e33e49528e7cbe55978e41e318d8eaf99c28a6583f4c8a3fcc9d5fc12a43fde"
+      }
+    ],
+    "revisions": [
+      {
+        "id": "memory_revision_ed49d2aa59f381c3c23779f9",
+        "tenant_id": "tenant-a",
+        "domain": "sec",
+        "memory_binding": "sec-experience-v1",
+        "parent_memory_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+        "candidate_ids": [
+          "experience_a4b8df8243265a3f0c29930e"
+        ],
+        "operation": "add",
+        "target_experience_id": null,
+        "conflicts_with": [],
+        "rationale": "New scoped conditional experience has no duplicate or direct contradiction.",
+        "proposed_snapshot_hash": "985bf388fd1b66e57348f7d256751526a8c442d53d21cb561ba9110c6352fe58",
+        "revision_hash": "57939b12edec2fda8cfb2b265b94c8e27b1bca54d939e30798fe7fdd75ad351e"
+      }
+    ],
+    "final_snapshot_hash": "985bf388fd1b66e57348f7d256751526a8c442d53d21cb561ba9110c6352fe58",
+    "batch_hash": "7e5fa41aeb934df5a5e870c5527249a38a1a62fd42ba9241d6a9b9591278e259"
+  },
+  "dataset": {
+    "cases": [
+      {
+        "id": "case-1",
+        "tenant_id": "tenant-a",
+        "domain": "sec",
+        "supports_candidate": true,
+        "is_counterexample": false,
+        "parent_succeeded": true,
+        "candidate_succeeded": true,
+        "negative_transfer": false,
+        "causal_mechanism_verified": false
+      }
+    ],
+    "dataset_hash": "ce863ed86bd8bd6c42dfb692afccf0ccc9f29e37db2bd51768d9dda91615a0cd"
+  },
+  "evaluation": {
+    "id": "experience_evaluation_e5a762397dcd3d16115050f5",
+    "revision_id": "memory_revision_ed49d2aa59f381c3c23779f9",
+    "tenant_id": "tenant-a",
+    "domain": "sec",
+    "evaluator_bundle_hash": "47974674ab6efbe44184f76bff9228d09dc3a6cdde3a174a00655eda339887c1",
+    "dataset_hash": "ce863ed86bd8bd6c42dfb692afccf0ccc9f29e37db2bd51768d9dda91615a0cd",
+    "direct_support_count": 1,
+    "counterexample_count": 0,
+    "regression_case_count": 1,
+    "candidate_task_success_rate": 1.0,
+    "parent_task_success_rate": 1.0,
+    "negative_transfer_rate": 0.0,
+    "unsupported_causal_claims": 0,
+    "cross_tenant_violations": 0,
+    "decision": "accepted",
+    "concerns": [],
+    "automatic_release_eligible": true,
+    "evaluated_at": "2026-09-15T12:00:00Z",
+    "evaluation_hash": "6bf9185fc6e117a0d703c1c2428a583d3f8f4f3cbe8cf719fd77a1d75b978582"
+  },
+  "plan": {
+    "id": "curriculum_bf5f909b38f9d5ccfba59c90",
+    "evaluation_id": "experience_evaluation_e5a762397dcd3d16115050f5",
+    "revision_id": "memory_revision_ed49d2aa59f381c3c23779f9",
+    "candidate_ids": [
+      "experience_a4b8df8243265a3f0c29930e"
+    ],
+    "tenant_id": "tenant-a",
+    "domain": "sec",
+    "stage": "deep",
+    "target_objective_hash": "1dc349c72f8601d3904b5c15bdb8020ad28a630cd5d02a3637c833724ac7048e",
+    "memory_snapshot_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+    "hypotheses": [
+      "nox:candidate-claim-v1|7e33e49528e7cbe55978e41e318d8eaf99c28a6583f4c8a3fcc9d5fc12a43fde|1|1|{\"action\":\"Reuse the verified internal procedure represented by action-1\",\"applicability\":{\"domain\":\"sec\",\"source_decision_id\":\"decision-1\",\"subject_id\":\"subject-1\"},\"candidate_hash\":\"7e33e49528e7cbe55978e41e318d8eaf99c28a6583f4c8a3fcc9d5fc12a43fde\",\"causal_status\":\"observed_association\",\"condition\":\"For sec subject subject-1, under the verified evidence set from decision decision-1\",\"expected_outcome\":\"The verified internal route produced a complete report.\",\"id\":\"experience_a4b8df8243265a3f0c29930e\",\"invalidation_conditions\":[],\"kind\":\"procedure\",\"mechanism_hypothesis\":null,\"uncertainty\":0.25}"
+    ],
+    "practice_tasks": [
+      {
+        "id": "practice_task_ecad03786ee86bc83616aca1",
+        "sequence": 1,
+        "objective": "Verify or falsify every frozen candidate experience against immutable fixtures.",
+        "fixture_refs": [
+          "evidence-1"
+        ],
+        "allowed_internal_actions": [
+          "replay",
+          "sandbox_read",
+          "generate_internal_report"
+        ],
+        "success_criteria": [
+          "every sealed candidate claim is evaluated against independent evidence",
+          "counterexamples and invalidation boundaries are reported",
+          "independent verifier produces a terminal verdict",
+          "effect proof and outcome hashes are present"
+        ],
+        "discriminates_hypotheses": [
+          "nox:candidate-claim-v1|7e33e49528e7cbe55978e41e318d8eaf99c28a6583f4c8a3fcc9d5fc12a43fde|1|1|{\"action\":\"Reuse the verified internal procedure represented by action-1\",\"applicability\":{\"domain\":\"sec\",\"source_decision_id\":\"decision-1\",\"subject_id\":\"subject-1\"},\"candidate_hash\":\"7e33e49528e7cbe55978e41e318d8eaf99c28a6583f4c8a3fcc9d5fc12a43fde\",\"causal_status\":\"observed_association\",\"condition\":\"For sec subject subject-1, under the verified evidence set from decision decision-1\",\"expected_outcome\":\"The verified internal route produced a complete report.\",\"id\":\"experience_a4b8df8243265a3f0c29930e\",\"invalidation_conditions\":[],\"kind\":\"procedure\",\"mechanism_hypothesis\":null,\"uncertainty\":0.25}"
+        ],
+        "requires_target_retry": false
+      },
+      {
+        "id": "practice_task_110ab23c33244b0cf5fdefaa",
+        "sequence": 2,
+        "objective": "Retry the original target after focused practice: Retry target",
+        "fixture_refs": [
+          "evidence-1"
+        ],
+        "allowed_internal_actions": [
+          "replay",
+          "sandbox_read",
+          "generate_internal_report"
+        ],
+        "success_criteria": [
+          "original target is retried from a clean environment",
+          "independent verifier confirms the final target result"
+        ],
+        "discriminates_hypotheses": [
+          "nox:candidate-claim-v1|7e33e49528e7cbe55978e41e318d8eaf99c28a6583f4c8a3fcc9d5fc12a43fde|1|1|{\"action\":\"Reuse the verified internal procedure represented by action-1\",\"applicability\":{\"domain\":\"sec\",\"source_decision_id\":\"decision-1\",\"subject_id\":\"subject-1\"},\"candidate_hash\":\"7e33e49528e7cbe55978e41e318d8eaf99c28a6583f4c8a3fcc9d5fc12a43fde\",\"causal_status\":\"observed_association\",\"condition\":\"For sec subject subject-1, under the verified evidence set from decision decision-1\",\"expected_outcome\":\"The verified internal route produced a complete report.\",\"id\":\"experience_a4b8df8243265a3f0c29930e\",\"invalidation_conditions\":[],\"kind\":\"procedure\",\"mechanism_hypothesis\":null,\"uncertainty\":0.25}"
+        ],
+        "requires_target_retry": true
+      }
+    ],
+    "budget": {
+      "max_practice_tasks": 4,
+      "max_reasoning_calls": 4,
+      "max_cost_microusd": 100000,
+      "max_wall_time_ms": 900000
+    },
+    "stop_conditions": [
+      "budget_exhausted",
+      "infrastructure_unresolved",
+      "independent_verifier_rejects_all_hypotheses",
+      "target_retry_verified"
+    ],
+    "status": "planned",
+    "created_at": "2026-09-15T12:00:00Z",
+    "plan_hash": "c0f8299e8f7a5815b13cf71f6f2d9d9543767b251303c617a8a4abf551bf5124"
+  },
+  "runs": [
+    {
+      "id": "practice_run_6d8f410277f21513d406b836",
+      "curriculum_id": "curriculum_bf5f909b38f9d5ccfba59c90",
+      "practice_task_id": "practice_task_ecad03786ee86bc83616aca1",
+      "tenant_id": "tenant-a",
+      "domain": "sec",
+      "memory_snapshot_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+      "status": "running",
+      "verdict": null,
+      "verifier_report_hash": null,
+      "outcome_hash": null,
+      "actor_handoff_id": null,
+      "started_at": "2026-09-15T12:00:00Z",
+      "ended_at": null,
+      "run_hash": "2a9a62a6607f16addb3177f679f6ad72d77a7eddaa83d173af77f2ed82f7a180"
+    },
+    {
+      "id": "practice_run_71d8cbc98dc30b51d33ac88b",
+      "curriculum_id": "curriculum_bf5f909b38f9d5ccfba59c90",
+      "practice_task_id": "practice_task_110ab23c33244b0cf5fdefaa",
+      "tenant_id": "tenant-a",
+      "domain": "sec",
+      "memory_snapshot_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+      "status": "running",
+      "verdict": null,
+      "verifier_report_hash": null,
+      "outcome_hash": null,
+      "actor_handoff_id": null,
+      "started_at": "2026-09-15T12:00:00Z",
+      "ended_at": null,
+      "run_hash": "f71162088141a89527f80c2174940b29f9cb6b66d09346dae26385638f92a583"
+    }
+  ],
+  "artifact": {
+    "id": "memory_artifact_1e8f007230f6e39875b56f74",
+    "tenant_id": "tenant-a",
+    "domain": "sec",
+    "memory_binding": "sec-experience-v1",
+    "parent_artifact_id": null,
+    "parent_memory_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+    "artifact_uri": "nox-memory://candidate/memory_artifact_1e8f007230f6e39875b56f74",
+    "artifact_hash": "985bf388fd1b66e57348f7d256751526a8c442d53d21cb561ba9110c6352fe58",
+    "schema_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "experience_ids": [
+      "experience_a4b8df8243265a3f0c29930e"
+    ],
+    "experiences": [
+      {
+        "id": "experience_a4b8df8243265a3f0c29930e",
+        "handoff_id": "handoff-1",
+        "tenant_id": "tenant-a",
+        "domain": "sec",
+        "kind": "procedure",
+        "causal_status": "observed_association",
+        "condition": "For sec subject subject-1, under the verified evidence set from decision decision-1",
+        "action": "Reuse the verified internal procedure represented by action-1",
+        "expected_outcome": "The verified internal route produced a complete report.",
+        "mechanism_hypothesis": null,
+        "evidence_refs": [
+          "evidence-1"
+        ],
+        "counterexample_refs": [],
+        "applicability": {
+          "domain": "sec",
+          "subject_id": "subject-1",
+          "source_decision_id": "decision-1"
+        },
+        "invalidation_conditions": [],
+        "uncertainty": 0.25,
+        "parent_memory_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+        "status": "reconciled",
+        "candidate_hash": "087165495f6aeb2c583ae5342b53850e4be76ece8e46e732a93f247e77863d65"
+      }
+    ],
+    "distiller_prompt_hash": "5c4fea9270d2bb604ecb3e3e64da0f6205c98f2c56c854123cfa301861ad18ee",
+    "reconciler_prompt_hash": "43a4d975dea4f8d9a0cb0924978f89e914959e8b94c03dcc42f6e351589989cc",
+    "evaluator_bundle_hash": "47974674ab6efbe44184f76bff9228d09dc3a6cdde3a174a00655eda339887c1",
+    "retrieval_version": "v1",
+    "status": "candidate",
+    "automatic_release_eligible": true,
+    "created_at": "2026-09-15T12:00:00Z"
+  },
+  "practice": [
+    {
+      "id": "handoff-0",
+      "tenant_id": "tenant-a",
+      "domain": "sec",
+      "subject_id": "subject-0",
+      "decision_id": "decision-0",
+      "episode_id": "episode-0",
+      "source_run_id": "run-0",
+      "actor_binding": {
+        "provider": "test-provider",
+        "model": "actor-v1",
+        "prompt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "toolset_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "protocol_schema_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "handoff_mode": "reconstructed",
+      "verdict": "pass",
+      "action_refs": [
+        "action-0",
+        "nox:practice:8842079ad8bca3b90417f81912255ad6a1f27416333fdc7141ed2c6333aa0ba4"
+      ],
+      "effect_proof_refs": [
+        "effect-0"
+      ],
+      "verifier_report_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "outcome_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "evidence_refs": [
+        "evidence-0"
+      ],
+      "conclusions": [
+        "The verified internal route produced a complete report."
+      ],
+      "uncertainties": [],
+      "parent_memory_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+      "promotion_eligible": false,
+      "created_at": "2026-09-15T12:00:00Z",
+      "handoff_hash": "fdb34cf0f5fd8ccfb655dd2f7a460cf79849b03e44cde9ee9d0ffa484224561e"
+    },
+    {
+      "id": "handoff-1",
+      "tenant_id": "tenant-a",
+      "domain": "sec",
+      "subject_id": "subject-1",
+      "decision_id": "decision-1",
+      "episode_id": "episode-1",
+      "source_run_id": "run-1",
+      "actor_binding": {
+        "provider": "test-provider",
+        "model": "actor-v1",
+        "prompt_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "toolset_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "protocol_schema_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "handoff_mode": "reconstructed",
+      "verdict": "pass",
+      "action_refs": [
+        "action-1",
+        "nox:practice:92262487148bf4bb3ca4b6456cd45493adcc922f6e47946df3412e02f3902475"
+      ],
+      "effect_proof_refs": [
+        "effect-1"
+      ],
+      "verifier_report_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "outcome_hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "evidence_refs": [
+        "evidence-1"
+      ],
+      "conclusions": [
+        "The verified internal route produced a complete report."
+      ],
+      "uncertainties": [],
+      "parent_memory_hash": "d08f889ebe04a8e6c3a120f259b147319f122fc713d87ad952f93954d15904ae",
+      "promotion_eligible": false,
+      "created_at": "2026-09-15T12:00:00Z",
+      "handoff_hash": "e2090c6d00d736b13de8a83e807de16c66c39df6ac280783eb30ad5b119429af"
+    }
+  ]
+}

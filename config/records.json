@@ -1,0 +1,887 @@
+{
+  "defaults": {
+    "ActionArtifact": {
+      "confidence": 0.5,
+      "content": {},
+      "created_at": "$now",
+      "evidence_ids": [],
+      "id": "$id:artifact",
+      "updated_at": "$now"
+    },
+    "ActionDefinition": {
+      "created_at": "$now",
+      "enabled": true,
+      "id": "$id:action",
+      "input_schema": {},
+      "output_schema": {},
+      "required_skills": [],
+      "updated_at": "$now"
+    },
+    "ActionRun": {
+      "artifact_ids": [],
+      "created_at": "$now",
+      "id": "$id:action_run",
+      "input_payload": {},
+      "output": {},
+      "status": "pending",
+      "updated_at": "$now",
+      "workflow_run_id": null
+    },
+    "ActionsConfig": {
+      "register_defaults": true
+    },
+    "ActorBinding": {},
+    "ActorLearningHandoff": {
+      "uncertainties": []
+    },
+    "AgentImprovementCycle": {
+      "conversation_intent_id": null,
+      "created_at": "$now",
+      "failure_ids": [],
+      "id": "$id:agent_loop",
+      "improvement_proposal_ids": [],
+      "review_ids": [],
+      "status": "pending_review",
+      "updated_at": "$now"
+    },
+    "AggregatedEvaluation": {
+      "concerns": [],
+      "created_at": "$now",
+      "id": "$id:agg",
+      "updated_at": "$now"
+    },
+    "ChangeSet": {
+      "after": {},
+      "before": null,
+      "created_at": "$now",
+      "evidence_ids": [],
+      "id": "$id:changeset",
+      "proposal_id": null,
+      "updated_at": "$now"
+    },
+    "ClaimNode": {
+      "confidence": 0.5,
+      "conflict_ids": [],
+      "created_at": "$now",
+      "evidence_ids": [],
+      "id": "$id:claim",
+      "qualifier": {},
+      "status": "active",
+      "updated_at": "$now"
+    },
+    "CommandV35": {
+      "attempt_id": null,
+      "authorization_permit": null
+    },
+    "ContractModel": {},
+    "ConversationIntent": {
+      "confidence": 0.5,
+      "created_at": "$now",
+      "id": "$id:conv_intent",
+      "matched_pattern_ids": [],
+      "payload": {},
+      "success_criteria": [],
+      "task_type": "general_knowledge_task",
+      "updated_at": "$now",
+      "utterance": null
+    },
+    "CurriculumBudget": {},
+    "CurriculumPlan": {
+      "status": "planned"
+    },
+    "DreamDiary": {
+      "created_at": "$now",
+      "id": "$id:dream_diary",
+      "insight_ids": [],
+      "proposal_ids": [],
+      "updated_at": "$now"
+    },
+    "DreamInsight": {
+      "concept_richness": 0.0,
+      "created_at": "$now",
+      "cross_day_repeat": 0.0,
+      "dream_run_id": null,
+      "frequency": 0.0,
+      "id": "$id:dream_insight",
+      "metadata": {},
+      "query_diversity": 0.0,
+      "recency": 0.0,
+      "relevance": 0.0,
+      "score": 0.0,
+      "source_trace_ids": [],
+      "updated_at": "$now"
+    },
+    "DreamProposal": {
+      "confidence": 0.5,
+      "created_at": "$now",
+      "id": "$id:dream_proposal",
+      "review_notes": null,
+      "status": "pending_review",
+      "updated_at": "$now"
+    },
+    "DreamRun": {
+      "created_at": "$now",
+      "diary_id": null,
+      "id": "$id:dream_run",
+      "insight_ids": [],
+      "metadata": {},
+      "proposal_ids": [],
+      "source_trace_ids": [],
+      "stage": "deep",
+      "status": "completed",
+      "token_budget": 0,
+      "updated_at": "$now"
+    },
+    "EngineRpcRequest": {
+      "model_gateway": null,
+      "payload": null
+    },
+    "EngineRpcResponse": {},
+    "EntityNode": {
+      "aliases": [],
+      "created_at": "$now",
+      "id": "$id:ent",
+      "properties": {},
+      "updated_at": "$now"
+    },
+    "EvaluationCase": {
+      "causal_mechanism_verified": false,
+      "is_counterexample": false,
+      "negative_transfer": false
+    },
+    "EvaluationConfig": {
+      "enable_behavior_signal": true,
+      "enable_conflict_checker": true,
+      "enable_evidence_checker": true,
+      "enable_rule_engine": true,
+      "judges": [
+        {
+          "api_key_env": null,
+          "enabled": true,
+          "model": "gpt-style-judge",
+          "name": "openai_mock",
+          "provider": "mock",
+          "weight": 1.0
+        },
+        {
+          "api_key_env": null,
+          "enabled": true,
+          "model": "claude-style-judge",
+          "name": "anthropic_mock",
+          "provider": "mock",
+          "weight": 1.0
+        },
+        {
+          "api_key_env": null,
+          "enabled": true,
+          "model": "gemini-style-judge",
+          "name": "gemini_mock",
+          "provider": "mock",
+          "weight": 1.0
+        }
+      ],
+      "min_llm_judge_agreement": 0.67
+    },
+    "EvaluationRecord": {
+      "created_at": "$now",
+      "decision": "review",
+      "id": "$id:eval_record",
+      "metrics": [],
+      "notes": null,
+      "updated_at": "$now"
+    },
+    "EvaluationResult": {
+      "concerns": [],
+      "contract_version": "evaluation-observation/2.0",
+      "created_at": "$now",
+      "criterion": null,
+      "evaluator_name": null,
+      "evidence_refs": [],
+      "id": "$id:eval",
+      "recommended_changes": [],
+      "score_semantics": "ordinal_screening_not_probability",
+      "scorer_version": "legacy-screening/1",
+      "unknowns": [],
+      "updated_at": "$now",
+      "weight": 1.0
+    },
+    "EvidenceNode": {
+      "citation": null,
+      "claim_text": null,
+      "confidence": 0.5,
+      "created_at": "$now",
+      "id": "$id:ev",
+      "metadata": {},
+      "observed_at": null,
+      "source_type": "unknown",
+      "updated_at": "$now",
+      "verification_status": "unverified"
+    },
+    "EvolutionConfig": {
+      "enabled": true,
+      "require_evidence_for_versions": false
+    },
+    "EvolutionEvent": {
+      "created_at": "$now",
+      "evidence_ids": [],
+      "from_version_id": null,
+      "id": "$id:evo",
+      "to_version_id": null,
+      "updated_at": "$now"
+    },
+    "ExperienceCandidate": {
+      "counterexample_refs": [],
+      "invalidation_conditions": [],
+      "mechanism_hypothesis": null,
+      "status": "proposed"
+    },
+    "ExperienceEvaluation": {
+      "concerns": []
+    },
+    "ExperienceEvaluationDataset": {},
+    "ExperienceLearningBatch": {},
+    "FailureCluster": {
+      "created_at": "$now",
+      "failure_ids": [],
+      "id": "$id:failure_cluster",
+      "status": "open",
+      "suggested_improvement_type": null,
+      "updated_at": "$now"
+    },
+    "FailureRecord": {
+      "action_run_id": null,
+      "artifact_id": null,
+      "created_at": "$now",
+      "evidence_ids": [],
+      "id": "$id:failure",
+      "intent_id": null,
+      "payload": {},
+      "proposal_id": null,
+      "severity": "medium",
+      "status": "open",
+      "target_id": null,
+      "target_type": null,
+      "updated_at": "$now",
+      "workflow_run_id": null
+    },
+    "FailuresConfig": {
+      "enabled": true
+    },
+    "FrozenMemoryArtifact": {
+      "parent_artifact_id": null,
+      "status": "candidate"
+    },
+    "GenerationLLMConfig": {
+      "model": "",
+      "provider": "openai",
+      "require_llm": false
+    },
+    "ImmutableMemorySnapshot": {
+      "experiences": []
+    },
+    "ImprovementAction": {
+      "created_at": "$now",
+      "id": "$id:improvement_action",
+      "payload": {},
+      "target_id": null,
+      "target_type": null,
+      "updated_at": "$now"
+    },
+    "ImprovementProposal": {
+      "actions": [],
+      "base_version": null,
+      "contract_version": "improvement-proposal/2.0",
+      "created_at": "$now",
+      "evaluation_plan": {},
+      "evidence_snapshot_hash": null,
+      "failure_ids": [],
+      "guardrails": [],
+      "hypothesis": "",
+      "id": "$id:improvement",
+      "intent_ids": [],
+      "metadata": {},
+      "rationale": "",
+      "rollback_plan": {},
+      "status": "pending_review",
+      "success_metrics": [],
+      "updated_at": "$now"
+    },
+    "ImprovementReview": {
+      "created_at": "$now",
+      "id": "$id:improvement_review",
+      "notes": null,
+      "reviewer": "human",
+      "updated_at": "$now"
+    },
+    "ImprovementsConfig": {
+      "enabled": true,
+      "require_review": true
+    },
+    "IntentConfig": {
+      "detector_provider": "deterministic",
+      "register_defaults": true
+    },
+    "IntentPattern": {
+      "created_at": "$now",
+      "default_skill_ids": [],
+      "enabled": true,
+      "id": "$id:intent_pattern",
+      "metadata": {},
+      "success_criteria": [],
+      "trigger_terms": [],
+      "updated_at": "$now"
+    },
+    "JudgeConfig": {
+      "api_key_env": null,
+      "enabled": true,
+      "model": "mock-judge",
+      "provider": "mock",
+      "weight": 1.0
+    },
+    "KGIntegrationConfig": {
+      "enable_direct_adapter": false,
+      "project_path": null,
+      "workspace": null
+    },
+    "KnowledgeEvolutionCycle": {
+      "created_at": "$now",
+      "decision_ids": [],
+      "evaluation_ids": [],
+      "evolution_event_ids": [],
+      "id": "$id:knowledge_loop",
+      "mape_cycle_id": null,
+      "proposal_ids": [],
+      "signal_ids": [],
+      "status": "completed",
+      "updated_at": "$now"
+    },
+    "KnowledgeVersion": {
+      "created_at": "$now",
+      "id": "$id:version",
+      "snapshot": {},
+      "status": "active",
+      "supersedes_version_id": null,
+      "updated_at": "$now",
+      "valid_from": null,
+      "valid_to": null
+    },
+    "LearnedPattern": {
+      "created_at": "$now",
+      "examples": [],
+      "id": "$id:pat",
+      "source_trace_ids": [],
+      "status": "pending",
+      "updated_at": "$now"
+    },
+    "LearningDecision": {
+      "created_at": "$now",
+      "id": "$id:dec",
+      "required_actions": [],
+      "updated_at": "$now"
+    },
+    "LearningSignal": {
+      "created_at": "$now",
+      "id": "$id:sig",
+      "payload": {},
+      "priority": 5,
+      "source_id": null,
+      "updated_at": "$now"
+    },
+    "LoopsConfig": {
+      "agent_enabled": true,
+      "knowledge_enabled": true,
+      "skill_enabled": true
+    },
+    "MAPEAnalysis": {
+      "created_at": "$now",
+      "high_priority_count": 0,
+      "id": "$id:mape_analysis",
+      "impact_level": "low",
+      "rationale": "",
+      "recommended_actions": [],
+      "requires_review": false,
+      "signal_count": 0,
+      "signal_ids": [],
+      "signal_types": [],
+      "updated_at": "$now"
+    },
+    "MAPEConfig": {
+      "enabled": true
+    },
+    "MAPECycle": {
+      "action_run_ids": [],
+      "analysis": {},
+      "artifact_ids": [],
+      "created_at": "$now",
+      "decision_ids": [],
+      "evaluation_ids": [],
+      "evolution_event_ids": [],
+      "execution": {},
+      "id": "$id:mape",
+      "learned": {},
+      "observation_ids": [],
+      "plan": {},
+      "proposal_ids": [],
+      "status": "completed",
+      "updated_at": "$now"
+    },
+    "MAPEExecution": {
+      "action_run_ids": [],
+      "artifact_ids": [],
+      "created_at": "$now",
+      "decision_ids": [],
+      "errors": [],
+      "evaluation_ids": [],
+      "evolution_event_ids": [],
+      "id": "$id:mape_exec",
+      "proposal_ids": [],
+      "status": "completed",
+      "updated_at": "$now"
+    },
+    "MAPEObservation": {
+      "created_at": "$now",
+      "id": "$id:obs",
+      "payload": {},
+      "signal_ids": [],
+      "updated_at": "$now"
+    },
+    "MAPEPlan": {
+      "created_at": "$now",
+      "id": "$id:mape_plan",
+      "requires_review": false,
+      "steps": [],
+      "updated_at": "$now"
+    },
+    "MemoryDraft": {
+      "applied_at": null,
+      "created_at": "$now",
+      "id": "$id:memory_draft",
+      "metadata": {},
+      "rejected_at": null,
+      "status": "pending_review",
+      "updated_at": "$now"
+    },
+    "MemoryFile": {
+      "created_at": "$now",
+      "id": "$id:memory_file",
+      "subject_id": null,
+      "updated_at": "$now"
+    },
+    "MemoryReleaseTarget": {},
+    "MemoryRevisionProposal": {
+      "conflicts_with": [],
+      "target_experience_id": null
+    },
+    "MetricResult": {
+      "created_at": "$now",
+      "details": {},
+      "id": "$id:metric",
+      "updated_at": "$now"
+    },
+    "MonitorEvent": {
+      "created_at": "$now",
+      "id": "$id:mon_event",
+      "metadata": {},
+      "new_hash": null,
+      "new_mtime": null,
+      "old_hash": null,
+      "old_mtime": null,
+      "signal_id": null,
+      "updated_at": "$now"
+    },
+    "MonitorSnapshot": {
+      "created_at": "$now",
+      "event_ids": [],
+      "files": {},
+      "id": "$id:mon_snapshot",
+      "updated_at": "$now"
+    },
+    "OperationReceipt": {
+      "completed_at": null,
+      "output": {}
+    },
+    "PermissionProfile": {
+      "approval_required": false,
+      "environment_allowlist": [],
+      "mutates": false,
+      "network_access": false,
+      "readable_roots": [],
+      "writable_roots": []
+    },
+    "PracticeRun": {
+      "actor_handoff_id": null,
+      "ended_at": null,
+      "outcome_hash": null,
+      "verdict": null,
+      "verifier_report_hash": null
+    },
+    "PracticeTask": {},
+    "ReasoningStep": {
+      "claim_ids": [],
+      "created_at": "$now",
+      "evidence_ids": [],
+      "id": "$id:step",
+      "updated_at": "$now"
+    },
+    "ReasoningTrace": {
+      "confidence": 0.5,
+      "created_at": "$now",
+      "id": "$id:trace",
+      "reasoning_steps": [],
+      "reusable": false,
+      "updated_at": "$now",
+      "used_claim_ids": [],
+      "used_evidence_ids": [],
+      "used_relation_ids": [],
+      "user_reaction": null
+    },
+    "ReasoningTraceCreate": {
+      "confidence": 0.5,
+      "created_at": "$now",
+      "id": "$id:trace",
+      "reasoning_steps": [],
+      "reusable": false,
+      "updated_at": "$now",
+      "used_claim_ids": [],
+      "used_evidence_ids": [],
+      "used_relation_ids": [],
+      "user_reaction": null
+    },
+    "RelationEdge": {
+      "claim_ids": [],
+      "confidence": 0.5,
+      "created_at": "$now",
+      "evidence_ids": [],
+      "id": "$id:rel",
+      "updated_at": "$now",
+      "valid_from": null,
+      "valid_to": null
+    },
+    "ReplyV35": {
+      "metadata": null,
+      "usage": null
+    },
+    "RuntimeCommand": {
+      "deadline_at": null,
+      "input": {},
+      "protocol_version": "1.0",
+      "tenant_context": {
+        "actor_id": null,
+        "organization_id": "local",
+        "workspace_id": "default"
+      }
+    },
+    "RuntimeError": {
+      "retryable": false
+    },
+    "RuntimeEvent": {
+      "error": null,
+      "event_id": "$id:evt",
+      "occurred_at": "$now",
+      "payload": {},
+      "protocol_version": "1.0",
+      "references": {},
+      "tenant_context": {
+        "actor_id": null,
+        "organization_id": "local",
+        "workspace_id": "default"
+      }
+    },
+    "SchemaSuggestion": {
+      "created_at": "$now",
+      "examples": [],
+      "id": "$id:schema",
+      "proposed_schema": {},
+      "status": "pending",
+      "updated_at": "$now"
+    },
+    "Settings": {
+      "actions": {
+        "register_defaults": true
+      },
+      "evaluation": {
+        "enable_behavior_signal": true,
+        "enable_conflict_checker": true,
+        "enable_evidence_checker": true,
+        "enable_rule_engine": true,
+        "judges": [
+          {
+            "api_key_env": null,
+            "enabled": true,
+            "model": "gpt-style-judge",
+            "name": "openai_mock",
+            "provider": "mock",
+            "weight": 1.0
+          },
+          {
+            "api_key_env": null,
+            "enabled": true,
+            "model": "claude-style-judge",
+            "name": "anthropic_mock",
+            "provider": "mock",
+            "weight": 1.0
+          },
+          {
+            "api_key_env": null,
+            "enabled": true,
+            "model": "gemini-style-judge",
+            "name": "gemini_mock",
+            "provider": "mock",
+            "weight": 1.0
+          }
+        ],
+        "min_llm_judge_agreement": 0.67
+      },
+      "evolution": {
+        "enabled": true,
+        "require_evidence_for_versions": false
+      },
+      "failures": {
+        "enabled": true
+      },
+      "generation_llm": {
+        "model": "",
+        "provider": "openai",
+        "require_llm": false
+      },
+      "improvements": {
+        "enabled": true,
+        "require_review": true
+      },
+      "intent": {
+        "detector_provider": "deterministic",
+        "register_defaults": true
+      },
+      "kg": {
+        "enable_direct_adapter": false,
+        "project_path": null,
+        "workspace": null
+      },
+      "loops": {
+        "agent_enabled": true,
+        "knowledge_enabled": true,
+        "skill_enabled": true
+      },
+      "mape": {
+        "enabled": true
+      },
+      "runtime_mode": "standalone",
+      "skills": {
+        "register_defaults": true
+      },
+      "workflows": {
+        "record_step_outputs": true
+      },
+      "workspace": "."
+    },
+    "SkillDefinition": {
+      "created_at": "$now",
+      "dependencies": [],
+      "enabled": true,
+      "evaluation_metrics": [],
+      "failure_modes": [],
+      "id": "$id:skill",
+      "inputs": [],
+      "outputs": [],
+      "tags": [],
+      "updated_at": "$now",
+      "use_cases": []
+    },
+    "SkillPlan": {
+      "created_at": "$now",
+      "id": "$id:skill_plan",
+      "input_payload": {},
+      "skill_ids": [],
+      "updated_at": "$now"
+    },
+    "SkillSelectionCycle": {
+      "created_at": "$now",
+      "evaluation_record_ids": [],
+      "id": "$id:skill_loop",
+      "improvement_proposal_ids": [],
+      "skill_plan_id": null,
+      "status": "completed",
+      "updated_at": "$now",
+      "workflow_id": null,
+      "workflow_run_id": null
+    },
+    "SkillsConfig": {
+      "register_defaults": true
+    },
+    "SourceRecord": {
+      "created_at": "$now",
+      "id": "$id:src",
+      "metadata": {},
+      "observed_at": null,
+      "source_type": "unknown",
+      "updated_at": "$now",
+      "uri": null
+    },
+    "TaskIntent": {
+      "confidence": 0.5,
+      "created_at": "$now",
+      "id": "$id:task_intent",
+      "matched_pattern_ids": [],
+      "payload": {},
+      "success_criteria": [],
+      "updated_at": "$now"
+    },
+    "TenantContext": {
+      "actor_id": null,
+      "organization_id": "local",
+      "workspace_id": "default"
+    },
+    "UpdatePlan": {
+      "id": "$id:plan",
+      "status": null,
+      "target_id": null
+    },
+    "UpdateProposal": {
+      "base_version": null,
+      "confidence": 0.5,
+      "contract_version": "improvement-proposal/2.0",
+      "created_at": "$now",
+      "evaluation_plan": {},
+      "evidence_ids": [],
+      "evidence_snapshot_hash": null,
+      "guardrails": [],
+      "hypothesis": null,
+      "id": "$id:prop",
+      "proposed_change": {},
+      "rollback_plan": {},
+      "source_signal_ids": [],
+      "status": "draft",
+      "success_metrics": [],
+      "target_id": null,
+      "updated_at": "$now"
+    },
+    "UpdateProposalCreate": {
+      "base_version": null,
+      "confidence": 0.5,
+      "contract_version": "improvement-proposal/2.0",
+      "created_at": "$now",
+      "evaluation_plan": {},
+      "evidence_ids": [],
+      "evidence_snapshot_hash": null,
+      "guardrails": [],
+      "hypothesis": null,
+      "id": "$id:prop",
+      "proposed_change": {},
+      "rollback_plan": {},
+      "source_signal_ids": [],
+      "status": "draft",
+      "success_metrics": [],
+      "target_id": null,
+      "updated_at": "$now"
+    },
+    "UserFeedback": {
+      "comment": null,
+      "created_at": "$now",
+      "id": "$id:fb",
+      "new_value": null,
+      "old_value": null,
+      "source_user": null,
+      "status": "received",
+      "target_id": null,
+      "updated_at": "$now"
+    },
+    "UserFeedbackCreate": {
+      "comment": null,
+      "created_at": "$now",
+      "id": "$id:fb",
+      "new_value": null,
+      "old_value": null,
+      "source_user": null,
+      "status": "received",
+      "target_id": null,
+      "updated_at": "$now"
+    },
+    "ValidationResult": {
+      "created_at": "$now",
+      "id": "$id:validation",
+      "issues": [],
+      "metrics": [],
+      "updated_at": "$now"
+    },
+    "WorkflowDefinition": {
+      "constraints": {},
+      "created_at": "$now",
+      "id": "$id:workflow",
+      "input_payload": {},
+      "skill_sequence": [],
+      "updated_at": "$now"
+    },
+    "WorkflowRun": {
+      "created_at": "$now",
+      "id": "$id:run",
+      "output": {},
+      "status": "pending",
+      "steps": [],
+      "updated_at": "$now"
+    },
+    "WorkflowStep": {
+      "created_at": "$now",
+      "error": null,
+      "id": "$id:step",
+      "inputs": {},
+      "output": null,
+      "status": "pending",
+      "updated_at": "$now"
+    },
+    "WorkflowsConfig": {
+      "record_step_outputs": true
+    }
+  },
+  "tables": {
+    "action_artifacts": "ActionArtifact",
+    "action_definitions": "ActionDefinition",
+    "action_runs": "ActionRun",
+    "agent_improvement_cycles": "AgentImprovementCycle",
+    "aggregates": "AggregatedEvaluation",
+    "change_sets": "ChangeSet",
+    "claim_nodes": "ClaimNode",
+    "conversation_intents": "ConversationIntent",
+    "decisions": "LearningDecision",
+    "dream_diaries": "DreamDiary",
+    "dream_insights": "DreamInsight",
+    "dream_proposals": "DreamProposal",
+    "dream_runs": "DreamRun",
+    "entity_nodes": "EntityNode",
+    "evaluation_records": "EvaluationRecord",
+    "evaluations": "EvaluationResult",
+    "evidence_nodes": "EvidenceNode",
+    "evolution_events": "EvolutionEvent",
+    "failure_clusters": "FailureCluster",
+    "failure_records": "FailureRecord",
+    "feedback": "UserFeedback",
+    "improvement_actions": "ImprovementAction",
+    "improvement_proposals": "ImprovementProposal",
+    "improvement_reviews": "ImprovementReview",
+    "intent_patterns": "IntentPattern",
+    "knowledge_evolution_cycles": "KnowledgeEvolutionCycle",
+    "knowledge_versions": "KnowledgeVersion",
+    "mape_analyses": "MAPEAnalysis",
+    "mape_cycles": "MAPECycle",
+    "mape_executions": "MAPEExecution",
+    "mape_observations": "MAPEObservation",
+    "mape_plans": "MAPEPlan",
+    "memory_drafts": "MemoryDraft",
+    "memory_files": "MemoryFile",
+    "monitor_events": "MonitorEvent",
+    "monitor_snapshots": "MonitorSnapshot",
+    "patterns": "LearnedPattern",
+    "proposals": "UpdateProposal",
+    "relation_edges": "RelationEdge",
+    "schema_suggestions": "SchemaSuggestion",
+    "signals": "LearningSignal",
+    "skill_plans": "SkillPlan",
+    "skill_selection_cycles": "SkillSelectionCycle",
+    "skills": "SkillDefinition",
+    "sources": "SourceRecord",
+    "task_intents": "TaskIntent",
+    "traces": "ReasoningTrace",
+    "validation_results": "ValidationResult",
+    "workflow_definitions": "WorkflowDefinition",
+    "workflow_runs": "WorkflowRun"
+  }
+}

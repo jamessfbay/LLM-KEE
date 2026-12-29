@@ -1,5 +1,9 @@
 # LLM-KEE (Knowledge Evolution Engine)
 
+**LLM-KEE 0.3 runs natively in Rust.** Build the library, CLI, RPC service and
+both NOX workers with [Cargo](#install). The binaries use the existing
+`.llm_kee/` workspace and require no Python installation.
+
 When used with NOX, LLM-KEE is a candidate planner and proposal-only learner.
 Set `LLM_KEE_RUNTIME_MODE=nox_adapter` to disable direct apply. Screening scores
 are advisory and require an external experiment plus explicit activation.
@@ -66,11 +70,11 @@ ActorLearningHandoff
 - KEE can freeze a candidate artifact, but it cannot publish it, grant
   permission, alter safety policy or execute an external action. Replay,
   Shadow, Canary, activation and rollback remain NOX responsibilities.
-- `python -m llm_kee.experience.worker` consumes one configured
+- `llm-kee-worker` consumes one configured
   tenant/domain scope and submits each Distiller + Reconciler result as a
   single retry-safe NOX transaction. It receives only a scoped learner token;
   no database, model, admin, execution, or release credential is required.
-- `python -m llm_kee.experience.evolution_worker` may use two separately
+- `llm-kee-evolution-worker` may use two separately
   scoped services: `NOX_KEE_PRACTICE_RUNNER_URL` for bounded LLM Actor/Verifier
   practice, and `NOX_KEE_MEMORY_REPLAY_URL` for credential-isolated paired
   Connectome replay. Practice handoffs must be reconstructed and
@@ -154,13 +158,13 @@ flowchart TD
 
 ## Current Capabilities
 
-- Python library and CLI for local knowledge-evolution workflows.
-- Pydantic models for feedback, reasoning traces, learning signals, evaluation results, proposals, decisions, learned patterns, and schema suggestions.
+- Rust library and CLI for local knowledge-evolution workflows.
+- Embedded JSON Schema contracts for feedback, reasoning traces, learning signals, evaluation results, proposals, decisions, learned patterns, and schema suggestions.
 - JSON file storage for local prototyping.
 - Offline proposal generation from structured feedback.
 - Multi-evaluator layer with rule, evidence, conflict, behavior, and configurable LLM-judge evaluators.
 - Learning Gate decisions for new proposals: `pending_review`, `need_more_evidence`, `conflict_review`, and `reject`; legacy `auto_apply` records remain readable but are never newly issued.
-- Safe apply planner with dry-run fallback and an optional direct LLM-KG Python adapter for approved proposals.
+- Safe apply planner with dry-run fallback and an optional direct Rust LLM-KG CLI adapter for approved proposals.
 - Generic eight-graph models for knowledge, evidence, skills, evaluation, evolution, intent, failures, and improvements.
 - Default skill/action registries for evidence retrieval, timeline reconstruction, evidence evaluation, ontology engineering, intelligence packs, timeline rebuilds, and missing/conflict detection.
 - Snapshot file monitor that turns local source changes into learning signals.
@@ -169,16 +173,70 @@ flowchart TD
 - Deterministic intent detection and reviewable improvement proposals for missing sources, low evidence, skill routing issues, workflow errors, conflicts, and judge disagreement.
 - Hash-guarded Markdown memory under `.llm_kee/memory/`, with draft/review/apply commands and sandbox path checks.
 - Deterministic Dreaming pipeline that reviews audit traces, produces Dream Diary records, and proposes governed memory updates.
-- Deterministic mock LLM judge plus optional OpenAI judge routing with safe fallback when the SDK or API key is missing.
+- Deterministic mock LLM judge plus optional OpenAI judge routing with safe fallback on provider errors or missing API keys.
 - Generic structured generation from caller-owned instructions and JSON Schema, with validated artifacts and generation metadata.
 
 ## Install
 
-```bash
-python3 -m pip install -e ".[dev]"
+The repository pins Rust 1.98.0. From the repository root, run
+
+```sh
+cargo build --release --locked
+./target/release/llm-kee --version
+cargo run --locked --example feedback
 ```
 
-By default, data is stored under `.llm_kee/` in the current working directory.
+The [feedback example](examples/feedback.rs) creates a temporary workspace
+and reports `need_more_evidence` because the example has no connected graph.
+For a local installation on your PATH, use `cargo install --path . --locked`.
+If you also have the Python CLI installed, use the explicit Rust binary path
+to avoid ambiguity.
+
+| Executable | Purpose |
+| --- | --- |
+| `llm-kee` | Local commands and NOX v1 NDJSON events |
+| `llm-kee-rpc` | Authenticated NOX v3.5 planner and learner on loopback |
+| `llm-kee-worker` | Convert verified handoffs into atomic learning batches |
+| `llm-kee-evolution-worker` | Evaluate revisions, arrange practice and freeze candidates |
+
+Both workers accept `--once` for one cycle. Configure `NOX_V3_INTERNAL_URL`,
+`NOX_KEE_TENANT_ID`, `NOX_KEE_DOMAIN` and optionally `NOX_KEE_MEMORY_BINDING`.
+Give the learner only `NOX_LEARNER_TOKEN`. Give the evaluator
+`NOX_EXPERIENCE_EVALUATOR_TOKEN` and a 64-digit hexadecimal `NOX_KEE_SCHEMA_HASH`.
+For isolated practice or replay, pair each configured service URL with
+`NOX_KEE_PRACTICE_RUNNER_TOKEN` or `NOX_KEE_MEMORY_REPLAY_TOKEN`, respectively.
+
+### Migrating a workspace
+
+Set `LLM_KEE_WORKSPACE` to the directory **containing** `.llm_kee/`. The default
+is the current directory. Back up the workspace before switching writers.
+Stop the previous processes before starting their Rust replacements. The
+Rust build embeds [contracts](config/contracts.json), [record defaults and
+table mappings](config/records.json) and the [default registry](config/registry.json).
+It reads existing JSON records, Markdown files and operation receipts in place.
+Malformed JSON is reported so it can be repaired before a write.
+
+The original Python 0.2 source and tests remain available for compatibility
+checks. The Rust binaries and Cargo tests run independently of that package.
+Existing Python imports still select the older implementation. Update process
+launchers to use the binaries above when switching a deployment.
+
+### Verification
+
+```sh
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+```
+
+The transport test starts a temporary loopback server with simulated NOX
+and model endpoints. The optional graph integration test uses a temporary
+graph and an actual Rust `llm-kg` binary. Set `LLM_KG_BIN` to its absolute
+path or build the sibling `../LLM-KG` checkout, then run
+
+```sh
+cargo test --locked --test engine -- --include-ignored
+```
 
 ## CLI
 
@@ -309,43 +367,34 @@ llm-kee loops skill run examples/loops/skill_timeline_task.json
 llm-kee loops agent run examples/loops/agent_improvement_conversation.json
 ```
 
-## Python API
+## Rust API
 
-```python
-from pathlib import Path
+`llm_kee::Engine::open(path)` creates a standalone engine with defaults.
+Use `Engine::new(llm_kee::settings()?)` to load TOML and environment overrides.
+Records use `serde_json::Value`. The engine applies defaults and validates
+records against the embedded schemas before saving them.
 
-from llm_kee.config import Settings
-from llm_kee.models import FeedbackType, TargetType, UserFeedback
-from llm_kee.services import KEEEngine
+```rust
+use llm_kee::Engine;
+use serde_json::json;
 
-engine = KEEEngine(Settings(workspace=Path(".")))
-feedback = UserFeedback(
-    target_type=TargetType.CLAIM,
-    target_id="claim_123",
-    feedback_type=FeedbackType.CORRECTION,
-    old_value={"text": "A requires B"},
-    new_value={"text": "A requires C", "evidence_ids": ["ev_1"]},
-    comment="The cited source names C, not B.",
-)
-
-_, proposal = engine.accept_feedback(feedback)
-results, aggregate = engine.run_evaluations(proposal)
-
-workflow = engine.plan_workflow({"task_type": "timeline_reconstruction", "target_id": "claim_123"})
-workflow_run = engine.run_workflow(workflow)
-action_run = engine.run_action("generate_intelligence_pack", {"target_id": "claim_123", "evidence_ids": ["ev_1"]})
-
-signals = engine.monitor_path(Path("./raw_sources"))
-cycle = engine.run_mape_cycle(signals)
-
-intent = engine.detect_intent({"utterance": "Find permit history for this parcel."})
-failure = engine.record_failure({"failure_type": "missing_source", "summary": "Permit source missing."})
-improvement = engine.propose_improvement(failure.id)
-
-knowledge_cycle = engine.run_knowledge_evolution(signals)
-skill_cycle = engine.run_skill_selection({"task_type": "timeline_reconstruction", "target_id": "claim_123"})
-agent_cycle = engine.run_agent_improvement({"utterance": "Why is permit history missing?", "failure_type": "missing_source"})
+fn main() -> anyhow::Result<()> {
+    let engine = Engine::new(llm_kee::settings()?)?;
+    let workflow = engine.workflow(&json!({
+        "task_type": "timeline_reconstruction",
+        "target_id": "claim_123"
+    }))?;
+    let run = engine.run_workflow(workflow)?;
+    println!("{}", run["id"]);
+    Ok(())
+}
 ```
+
+Use `Engine::feedback` and `Engine::evaluate` for proposal screening.
+`Engine::review` records an explicit decision. Only standalone mode can
+approve a graph proposal locally or apply a memory draft. For NOX experience
+contracts, use [the experience module](src/experience.rs) and its
+[reference lifecycle test](tests/experience.rs).
 
 ## Environment
 
@@ -353,7 +402,9 @@ agent_cycle = engine.run_agent_improvement({"utterance": "Why is permit history 
 - `LLM_KEE_CONFIG`: optional path to a TOML config file; defaults to `<workspace>/llm_kee.toml`.
 - `LLM_KEE_KG_ENABLE_DIRECT_ADAPTER`: set to `true` to enable direct LLM-KG apply.
 - `LLM_KG_WORKSPACE`: LLM-KG workspace used by the direct adapter.
-- `LLM_KG_PROJECT_PATH`: LLM-KG project path when `llm_kg` is not installed in the same environment.
+- `LLM_KG_BIN` selects an explicit Rust LLM-KG executable. Otherwise KEE checks `LLM_KG_PROJECT_PATH/target/release`, then `target/debug`, then PATH.
+- `LLM_KEE_GENERATION_PROVIDER` selects `openai` or `gemini`. Configure `LLM_KEE_GENERATION_MODEL` and `OPENAI_API_KEY` for OpenAI, or `GEMINI_MODEL` and `GEMINI_API_KEY` for Gemini.
+- `LLM_KEE_REQUIRE_LLM=true` disables the caller-provided demo output fallback.
 
 ## Evaluation Config
 
@@ -420,7 +471,11 @@ enabled = true
 weight = 1.0
 ```
 
-Use `provider = "mock"` for deterministic offline tests. Use `provider = "openai"` with `pip install -e ".[llm]"` and `api_key_env = "OPENAI_API_KEY"` for the first real LLM judge. If the environment variable or SDK is missing, LLM-KEE records a review concern and falls back safely instead of interrupting the MAPE-K cycle. Anthropic and Gemini remain reserved provider names behind the same `JudgeConfig` structure.
+Use `provider = "mock"` for deterministic offline judgments. Set
+`provider = "openai"` and `api_key_env = "OPENAI_API_KEY"` for an OpenAI
+judge. The Rust HTTP client records a review concern on missing credentials
+or provider errors. Gemini is available for structured generation. Only mock
+and OpenAI providers implement the judge interface.
 
 ## Persistent NOX Runtime v3.5 RPC
 
@@ -430,7 +485,7 @@ NOX_ENGINE_RPC_TOKEN='<random-secret-at-least-32-characters>' \
 ```
 
 The service accepts only `planner/plan` and proposal-only `learner/propose`.
-Planner requests may receive a one-use loopback NOX model-gateway token; the
-token is removed from the process environment after the request and is never
-stored in a receipt. KEE cannot receive executor permits or activate its own
-memory proposals.
+Planner requests require a one-use loopback NOX model-gateway token. The
+token stays local to that request and is never put into process environment
+variables or stored in a receipt. KEE cannot receive executor permits or
+activate its own memory proposals.

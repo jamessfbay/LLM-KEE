@@ -1,0 +1,321 @@
+{
+  "action_definitions": [
+    {
+      "action_type": "generate_intelligence_pack",
+      "description": "Generate a source-linked intelligence artifact for any target.",
+      "enabled": true,
+      "id": "generate_intelligence_pack",
+      "input_schema": {},
+      "name": "Generate Intelligence Pack",
+      "output_schema": {},
+      "required_skills": [
+        "rag_evidence_retrieval",
+        "evidence_evaluation",
+        "ontology_engineering"
+      ]
+    },
+    {
+      "action_type": "structured_generation",
+      "description": "Generate a schema-validated JSON artifact from caller-owned instructions and data.",
+      "enabled": true,
+      "id": "structured_generation",
+      "input_schema": {},
+      "name": "Structured Generation",
+      "output_schema": {},
+      "required_skills": [
+        "rag_evidence_retrieval",
+        "evidence_evaluation"
+      ]
+    },
+    {
+      "action_type": "rebuild_timeline",
+      "description": "Reconstruct a target timeline with evidence links and gaps.",
+      "enabled": true,
+      "id": "rebuild_timeline",
+      "input_schema": {},
+      "name": "Rebuild Timeline",
+      "output_schema": {},
+      "required_skills": [
+        "rag_evidence_retrieval",
+        "event_sourcing_timeline",
+        "evidence_evaluation"
+      ]
+    },
+    {
+      "action_type": "detect_missing_or_conflicting_information",
+      "description": "Identify evidence gaps, schema gaps, and conflicting claims.",
+      "enabled": true,
+      "id": "detect_missing_or_conflicting_information",
+      "input_schema": {},
+      "name": "Detect Missing or Conflicting Information",
+      "output_schema": {},
+      "required_skills": [
+        "rag_evidence_retrieval",
+        "evidence_evaluation",
+        "ontology_engineering"
+      ]
+    }
+  ],
+  "intent_patterns": [
+    {
+      "default_skill_ids": [
+        "rag_evidence_retrieval",
+        "event_sourcing_timeline"
+      ],
+      "description": "Track current status, approvals, delays, and project changes.",
+      "enabled": true,
+      "id": "project_status_tracking",
+      "intent_type": "project_status_tracking",
+      "metadata": {},
+      "success_criteria": [
+        "current status is identified",
+        "status evidence is cited"
+      ],
+      "trigger_terms": [
+        "status",
+        "approved",
+        "delayed",
+        "planning",
+        "commission",
+        "hearing"
+      ]
+    },
+    {
+      "default_skill_ids": [
+        "evidence_evaluation",
+        "event_sourcing_timeline"
+      ],
+      "description": "Assess approval, entitlement, planning, or development risk.",
+      "enabled": true,
+      "id": "approval_risk_analysis",
+      "intent_type": "approval_risk_analysis",
+      "metadata": {},
+      "success_criteria": [
+        "risk drivers are grounded",
+        "uncertainty is surfaced"
+      ],
+      "trigger_terms": [
+        "risk",
+        "approval",
+        "entitlement",
+        "objection",
+        "appeal",
+        "support"
+      ]
+    },
+    {
+      "default_skill_ids": [
+        "rag_evidence_retrieval"
+      ],
+      "description": "Find citations, source records, and evidence for a claim.",
+      "enabled": true,
+      "id": "evidence_lookup",
+      "intent_type": "evidence_lookup",
+      "metadata": {},
+      "success_criteria": [
+        "relevant evidence is returned",
+        "source gaps are listed"
+      ],
+      "trigger_terms": [
+        "evidence",
+        "source",
+        "citation",
+        "quote",
+        "page",
+        "document"
+      ]
+    },
+    {
+      "default_skill_ids": [
+        "event_sourcing_timeline",
+        "evidence_evaluation"
+      ],
+      "description": "Rebuild a chronology from dated facts and evidence.",
+      "enabled": true,
+      "id": "timeline_reconstruction",
+      "intent_type": "timeline_reconstruction",
+      "metadata": {},
+      "success_criteria": [
+        "events are ordered",
+        "dates are source-linked"
+      ],
+      "trigger_terms": [
+        "timeline",
+        "chronology",
+        "history",
+        "sequence",
+        "when"
+      ]
+    },
+    {
+      "default_skill_ids": [
+        "rag_evidence_retrieval",
+        "evidence_evaluation"
+      ],
+      "description": "Find permit, application, inspection, or record history.",
+      "enabled": true,
+      "id": "permit_history_lookup",
+      "intent_type": "permit_history_lookup",
+      "metadata": {},
+      "success_criteria": [
+        "permit sources are checked",
+        "missing permit data is flagged"
+      ],
+      "trigger_terms": [
+        "permit",
+        "application",
+        "inspection",
+        "record",
+        "parcel",
+        "apn"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "dependencies": [],
+      "description": "Retrieve source-linked evidence and citations for a task.",
+      "enabled": true,
+      "evaluation_metrics": [
+        "citation_precision",
+        "evidence_coverage"
+      ],
+      "failure_modes": [
+        "missing sources",
+        "weak citation match"
+      ],
+      "id": "rag_evidence_retrieval",
+      "inputs": [
+        "task",
+        "query",
+        "source_ids"
+      ],
+      "name": "RAG Evidence Retrieval",
+      "outputs": [
+        "evidence_pack",
+        "citation_candidates"
+      ],
+      "tags": [
+        "rag",
+        "evidence",
+        "retrieval"
+      ],
+      "use_cases": [
+        "evidence retrieval",
+        "cited answer",
+        "source lookup"
+      ]
+    },
+    {
+      "dependencies": [
+        "rag_evidence_retrieval"
+      ],
+      "description": "Reconstruct state history and timeline from fragmented events.",
+      "enabled": true,
+      "evaluation_metrics": [
+        "timeline_completeness",
+        "date_accuracy"
+      ],
+      "failure_modes": [
+        "missing dates",
+        "duplicated events",
+        "ambiguous status language"
+      ],
+      "id": "event_sourcing_timeline",
+      "inputs": [
+        "target_id",
+        "events",
+        "evidence_ids"
+      ],
+      "name": "Event Sourcing Timeline",
+      "outputs": [
+        "timeline",
+        "missing_events",
+        "state_history"
+      ],
+      "tags": [
+        "timeline",
+        "event",
+        "evolution"
+      ],
+      "use_cases": [
+        "timeline",
+        "state history",
+        "version reconstruction"
+      ]
+    },
+    {
+      "dependencies": [
+        "rag_evidence_retrieval"
+      ],
+      "description": "Check whether evidence supports claims, outputs, or proposed changes.",
+      "enabled": true,
+      "evaluation_metrics": [
+        "support_level",
+        "citation_precision",
+        "conflict_rate"
+      ],
+      "failure_modes": [
+        "stale evidence",
+        "citation does not support claim"
+      ],
+      "id": "evidence_evaluation",
+      "inputs": [
+        "claim",
+        "evidence_ids",
+        "artifact"
+      ],
+      "name": "Evidence Evaluation",
+      "outputs": [
+        "validation_result",
+        "conflicts",
+        "evidence_gaps"
+      ],
+      "tags": [
+        "validation",
+        "evidence",
+        "conflict"
+      ],
+      "use_cases": [
+        "claim validation",
+        "conflict detection",
+        "missing evidence"
+      ]
+    },
+    {
+      "dependencies": [],
+      "description": "Define and validate domain-neutral entity, relation, and schema choices.",
+      "enabled": true,
+      "evaluation_metrics": [
+        "schema_fit",
+        "reuse_score"
+      ],
+      "failure_modes": [
+        "over-specific schema",
+        "ambiguous relation predicates"
+      ],
+      "id": "ontology_engineering",
+      "inputs": [
+        "domain",
+        "entities",
+        "relations",
+        "examples"
+      ],
+      "name": "Ontology Engineering",
+      "outputs": [
+        "ontology_suggestion",
+        "schema_gap_report"
+      ],
+      "tags": [
+        "ontology",
+        "schema",
+        "knowledge_graph"
+      ],
+      "use_cases": [
+        "schema design",
+        "entity typing",
+        "relation typing"
+      ]
+    }
+  ]
+}

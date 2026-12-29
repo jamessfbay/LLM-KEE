@@ -1,0 +1,6621 @@
+{
+  "$defs": {
+    "ActionArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "action_run_id": {
+          "title": "Action Run Id",
+          "type": "string"
+        },
+        "artifact_type": {
+          "title": "Artifact Type",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "content": {
+          "additionalProperties": true,
+          "title": "Content",
+          "type": "object"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_run_id",
+        "artifact_type",
+        "title"
+      ],
+      "title": "ActionArtifact",
+      "type": "object"
+    },
+    "ActionDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "input_schema": {
+          "additionalProperties": true,
+          "title": "Input Schema",
+          "type": "object"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "output_schema": {
+          "additionalProperties": true,
+          "title": "Output Schema",
+          "type": "object"
+        },
+        "required_skills": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Skills",
+          "type": "array"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_type",
+        "name",
+        "description"
+      ],
+      "title": "ActionDefinition",
+      "type": "object"
+    },
+    "ActionRun": {
+      "additionalProperties": false,
+      "properties": {
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "input_payload": {
+          "additionalProperties": true,
+          "title": "Input Payload",
+          "type": "object"
+        },
+        "output": {
+          "additionalProperties": true,
+          "title": "Output",
+          "type": "object"
+        },
+        "status": {
+          "default": "pending",
+          "title": "Status",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "workflow_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Run Id"
+        }
+      },
+      "required": [
+        "action_type"
+      ],
+      "title": "ActionRun",
+      "type": "object"
+    },
+    "ActionsConfig": {
+      "properties": {
+        "register_defaults": {
+          "default": true,
+          "title": "Register Defaults",
+          "type": "boolean"
+        }
+      },
+      "title": "ActionsConfig",
+      "type": "object"
+    },
+    "ActorBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "prompt_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Prompt Hash",
+          "type": "string"
+        },
+        "protocol_schema_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Protocol Schema Hash",
+          "type": "string"
+        },
+        "provider": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "toolset_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Toolset Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "prompt_hash",
+        "toolset_hash",
+        "protocol_schema_hash"
+      ],
+      "title": "ActorBinding",
+      "type": "object"
+    },
+    "ActorHandoffMode": {
+      "enum": [
+        "same_session",
+        "reconstructed"
+      ],
+      "title": "ActorHandoffMode",
+      "type": "string"
+    },
+    "ActorLearningHandoff": {
+      "additionalProperties": false,
+      "properties": {
+        "action_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Action Refs",
+          "type": "array"
+        },
+        "actor_binding": {
+          "$ref": "#/$defs/ActorBinding"
+        },
+        "conclusions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Conclusions",
+          "type": "array"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "decision_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "domain": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "effect_proof_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Effect Proof Refs",
+          "type": "array"
+        },
+        "episode_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Episode Id",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "handoff_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Handoff Hash",
+          "type": "string"
+        },
+        "handoff_mode": {
+          "$ref": "#/$defs/ActorHandoffMode"
+        },
+        "id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "outcome_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Outcome Hash",
+          "type": "string"
+        },
+        "parent_memory_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Parent Memory Hash",
+          "type": "string"
+        },
+        "promotion_eligible": {
+          "title": "Promotion Eligible",
+          "type": "boolean"
+        },
+        "source_run_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Source Run Id",
+          "type": "string"
+        },
+        "subject_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "tenant_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "uncertainties": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Uncertainties",
+          "type": "array"
+        },
+        "verdict": {
+          "$ref": "#/$defs/TaskVerdict"
+        },
+        "verifier_report_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Verifier Report Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tenant_id",
+        "domain",
+        "subject_id",
+        "decision_id",
+        "episode_id",
+        "source_run_id",
+        "actor_binding",
+        "handoff_mode",
+        "verdict",
+        "action_refs",
+        "effect_proof_refs",
+        "verifier_report_hash",
+        "outcome_hash",
+        "evidence_refs",
+        "conclusions",
+        "parent_memory_hash",
+        "promotion_eligible",
+        "created_at",
+        "handoff_hash"
+      ],
+      "title": "ActorLearningHandoff",
+      "type": "object"
+    },
+    "AgentImprovementCycle": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_intent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conversation Intent Id"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "failure_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failure Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "improvement_proposal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Improvement Proposal Ids",
+          "type": "array"
+        },
+        "review_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Review Ids",
+          "type": "array"
+        },
+        "status": {
+          "default": "pending_review",
+          "title": "Status",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "title": "AgentImprovementCycle",
+      "type": "object"
+    },
+    "AggregatedEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "agreement_level": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Agreement Level",
+          "type": "number"
+        },
+        "concerns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Concerns",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evaluator_count": {
+          "title": "Evaluator Count",
+          "type": "integer"
+        },
+        "final_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Final Score",
+          "type": "number"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "recommendation": {
+          "$ref": "#/$defs/EvaluationDecision"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "final_score",
+        "agreement_level",
+        "recommendation",
+        "evaluator_count"
+      ],
+      "title": "AggregatedEvaluation",
+      "type": "object"
+    },
+    "CausalStatus": {
+      "enum": [
+        "observed_association",
+        "mechanism_hypothesis",
+        "intervention_supported"
+      ],
+      "title": "CausalStatus",
+      "type": "string"
+    },
+    "ChangeSet": {
+      "additionalProperties": false,
+      "properties": {
+        "after": {
+          "additionalProperties": true,
+          "title": "After",
+          "type": "object"
+        },
+        "before": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Before"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "proposal_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposal Id"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_type": {
+          "title": "Target Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_type",
+        "target_id",
+        "operation",
+        "reason"
+      ],
+      "title": "ChangeSet",
+      "type": "object"
+    },
+    "ClaimNode": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "conflict_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflict Ids",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "object": {
+          "title": "Object",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "qualifier": {
+          "additionalProperties": true,
+          "title": "Qualifier",
+          "type": "object"
+        },
+        "status": {
+          "default": "active",
+          "title": "Status",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "predicate",
+        "object"
+      ],
+      "title": "ClaimNode",
+      "type": "object"
+    },
+    "CommandV35": {
+      "additionalProperties": false,
+      "properties": {
+        "adapter_id": {
+          "title": "Adapter Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt Id"
+        },
+        "authorization_permit": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Authorization Permit"
+        },
+        "capability": {
+          "title": "Capability",
+          "type": "string"
+        },
+        "command_id": {
+          "title": "Command Id",
+          "type": "string"
+        },
+        "deadline": {
+          "title": "Deadline",
+          "type": "integer"
+        },
+        "fencing": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Fencing",
+          "type": "object"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "input": {
+          "title": "Input"
+        },
+        "input_hash": {
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "lease_token": {
+          "minimum": 0,
+          "title": "Lease Token",
+          "type": "integer"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": "3.5",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "command_id",
+        "run_id",
+        "adapter_id",
+        "capability",
+        "operation",
+        "input",
+        "input_hash",
+        "idempotency_key",
+        "fencing",
+        "lease_token",
+        "deadline"
+      ],
+      "title": "CommandV35",
+      "type": "object"
+    },
+    "ContractModel": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "ContractModel",
+      "type": "object"
+    },
+    "ConversationIntent": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "intent_type": {
+          "title": "Intent Type",
+          "type": "string"
+        },
+        "matched_pattern_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Pattern Ids",
+          "type": "array"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "success_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Success Criteria",
+          "type": "array"
+        },
+        "task_type": {
+          "default": "general_knowledge_task",
+          "title": "Task Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "utterance": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Utterance"
+        }
+      },
+      "required": [
+        "intent_type"
+      ],
+      "title": "ConversationIntent",
+      "type": "object"
+    },
+    "CurriculumBudget": {
+      "additionalProperties": false,
+      "properties": {
+        "max_cost_microusd": {
+          "minimum": 0,
+          "title": "Max Cost Microusd",
+          "type": "integer"
+        },
+        "max_practice_tasks": {
+          "minimum": 1,
+          "title": "Max Practice Tasks",
+          "type": "integer"
+        },
+        "max_reasoning_calls": {
+          "minimum": 1,
+          "title": "Max Reasoning Calls",
+          "type": "integer"
+        },
+        "max_wall_time_ms": {
+          "exclusiveMinimum": 0,
+          "title": "Max Wall Time Ms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "max_practice_tasks",
+        "max_reasoning_calls",
+        "max_cost_microusd",
+        "max_wall_time_ms"
+      ],
+      "title": "CurriculumBudget",
+      "type": "object"
+    },
+    "CurriculumPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "$ref": "#/$defs/CurriculumBudget"
+        },
+        "candidate_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Candidate Ids",
+          "type": "array"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "domain": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "evaluation_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Evaluation Id",
+          "type": "string"
+        },
+        "hypotheses": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "memory_snapshot_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Memory Snapshot Hash",
+          "type": "string"
+        },
+        "plan_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Plan Hash",
+          "type": "string"
+        },
+        "practice_tasks": {
+          "items": {
+            "$ref": "#/$defs/PracticeTask"
+          },
+          "minItems": 1,
+          "title": "Practice Tasks",
+          "type": "array"
+        },
+        "revision_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Revision Id",
+          "type": "string"
+        },
+        "stage": {
+          "$ref": "#/$defs/LearningStage"
+        },
+        "status": {
+          "$ref": "#/$defs/LearningSessionStatus",
+          "default": "planned"
+        },
+        "stop_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Stop Conditions",
+          "type": "array"
+        },
+        "target_objective_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Target Objective Hash",
+          "type": "string"
+        },
+        "tenant_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "evaluation_id",
+        "revision_id",
+        "candidate_ids",
+        "tenant_id",
+        "domain",
+        "stage",
+        "target_objective_hash",
+        "memory_snapshot_hash",
+        "hypotheses",
+        "practice_tasks",
+        "budget",
+        "stop_conditions",
+        "created_at",
+        "plan_hash"
+      ],
+      "title": "CurriculumPlan",
+      "type": "object"
+    },
+    "DreamDiary": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "dream_run_id": {
+          "title": "Dream Run Id",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "insight_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Insight Ids",
+          "type": "array"
+        },
+        "narrative": {
+          "title": "Narrative",
+          "type": "string"
+        },
+        "proposal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Proposal Ids",
+          "type": "array"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dream_run_id",
+        "title",
+        "narrative"
+      ],
+      "title": "DreamDiary",
+      "type": "object"
+    },
+    "DreamInsight": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_richness": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Concept Richness",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "cross_day_repeat": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Cross Day Repeat",
+          "type": "number"
+        },
+        "dream_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dream Run Id"
+        },
+        "frequency": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Frequency",
+          "type": "number"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "query_diversity": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Query Diversity",
+          "type": "number"
+        },
+        "recency": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Recency",
+          "type": "number"
+        },
+        "relevance": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Relevance",
+          "type": "number"
+        },
+        "score": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "source_trace_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Trace Ids",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "DreamInsight",
+      "type": "object"
+    },
+    "DreamProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "change_summary": {
+          "title": "Change Summary",
+          "type": "string"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "diff": {
+          "title": "Diff",
+          "type": "string"
+        },
+        "dream_run_id": {
+          "title": "Dream Run Id",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "memory_draft_id": {
+          "title": "Memory Draft Id",
+          "type": "string"
+        },
+        "review_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Notes"
+        },
+        "status": {
+          "default": "pending_review",
+          "title": "Status",
+          "type": "string"
+        },
+        "target_memory_path": {
+          "title": "Target Memory Path",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dream_run_id",
+        "memory_draft_id",
+        "target_memory_path",
+        "change_summary",
+        "diff"
+      ],
+      "title": "DreamProposal",
+      "type": "object"
+    },
+    "DreamRun": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "diary_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diary Id"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "insight_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Insight Ids",
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "proposal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Proposal Ids",
+          "type": "array"
+        },
+        "source_trace_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Trace Ids",
+          "type": "array"
+        },
+        "stage": {
+          "default": "deep",
+          "title": "Stage",
+          "type": "string"
+        },
+        "status": {
+          "default": "completed",
+          "title": "Status",
+          "type": "string"
+        },
+        "token_budget": {
+          "default": 0,
+          "title": "Token Budget",
+          "type": "integer"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "title": "DreamRun",
+      "type": "object"
+    },
+    "EngineRpcRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "$ref": "#/$defs/CommandV35"
+        },
+        "engine": {
+          "enum": [
+            "llm-claw",
+            "llm-kg",
+            "llm-kee"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "model_gateway": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Gateway"
+        },
+        "payload": {
+          "default": null,
+          "title": "Payload"
+        },
+        "protocol_schema_hash": {
+          "title": "Protocol Schema Hash",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": "3.5",
+          "title": "Protocol Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "protocol_schema_hash",
+        "engine",
+        "command"
+      ],
+      "title": "EngineRpcRequest",
+      "type": "object"
+    },
+    "EngineRpcResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "enum": [
+            "llm-claw",
+            "llm-kg",
+            "llm-kee"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "protocol_schema_hash": {
+          "title": "Protocol Schema Hash",
+          "type": "string"
+        },
+        "protocol_version": {
+          "const": "3.5",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "replayed": {
+          "title": "Replayed",
+          "type": "boolean"
+        },
+        "reply": {
+          "$ref": "#/$defs/ReplyV35"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "protocol_schema_hash",
+        "engine",
+        "replayed",
+        "reply"
+      ],
+      "title": "EngineRpcResponse",
+      "type": "object"
+    },
+    "EntityNode": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "canonical_name": {
+          "title": "Canonical Name",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "entity_type": {
+          "title": "Entity Type",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "properties": {
+          "additionalProperties": true,
+          "title": "Properties",
+          "type": "object"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_type",
+        "canonical_name"
+      ],
+      "title": "EntityNode",
+      "type": "object"
+    },
+    "EvaluationCase": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_succeeded": {
+          "title": "Candidate Succeeded",
+          "type": "boolean"
+        },
+        "causal_mechanism_verified": {
+          "default": false,
+          "title": "Causal Mechanism Verified",
+          "type": "boolean"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "is_counterexample": {
+          "default": false,
+          "title": "Is Counterexample",
+          "type": "boolean"
+        },
+        "negative_transfer": {
+          "default": false,
+          "title": "Negative Transfer",
+          "type": "boolean"
+        },
+        "parent_succeeded": {
+          "title": "Parent Succeeded",
+          "type": "boolean"
+        },
+        "supports_candidate": {
+          "title": "Supports Candidate",
+          "type": "boolean"
+        },
+        "tenant_id": {
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tenant_id",
+        "domain",
+        "supports_candidate",
+        "parent_succeeded",
+        "candidate_succeeded"
+      ],
+      "title": "EvaluationCase",
+      "type": "object"
+    },
+    "EvaluationConfig": {
+      "properties": {
+        "enable_behavior_signal": {
+          "default": true,
+          "title": "Enable Behavior Signal",
+          "type": "boolean"
+        },
+        "enable_conflict_checker": {
+          "default": true,
+          "title": "Enable Conflict Checker",
+          "type": "boolean"
+        },
+        "enable_evidence_checker": {
+          "default": true,
+          "title": "Enable Evidence Checker",
+          "type": "boolean"
+        },
+        "enable_rule_engine": {
+          "default": true,
+          "title": "Enable Rule Engine",
+          "type": "boolean"
+        },
+        "judges": {
+          "items": {
+            "$ref": "#/$defs/JudgeConfig"
+          },
+          "title": "Judges",
+          "type": "array"
+        },
+        "min_llm_judge_agreement": {
+          "default": 0.67,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Min Llm Judge Agreement",
+          "type": "number"
+        }
+      },
+      "title": "EvaluationConfig",
+      "type": "object"
+    },
+    "EvaluationDecision": {
+      "enum": [
+        "pass",
+        "fail",
+        "need_more_evidence",
+        "conflict",
+        "review"
+      ],
+      "title": "EvaluationDecision",
+      "type": "string"
+    },
+    "EvaluationRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "decision": {
+          "default": "review",
+          "title": "Decision",
+          "type": "string"
+        },
+        "evaluator_name": {
+          "title": "Evaluator Name",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricResult"
+          },
+          "title": "Metrics",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_type": {
+          "title": "Target Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_type",
+        "target_id",
+        "evaluator_name"
+      ],
+      "title": "EvaluationRecord",
+      "type": "object"
+    },
+    "EvaluationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "concerns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Concerns",
+          "type": "array"
+        },
+        "contract_version": {
+          "const": "evaluation-observation/2.0",
+          "default": "evaluation-observation/2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "criterion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Criterion"
+        },
+        "decision": {
+          "$ref": "#/$defs/EvaluationDecision"
+        },
+        "evaluator_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluator Name"
+        },
+        "evaluator_type": {
+          "$ref": "#/$defs/EvaluatorType"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "recommended_changes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Recommended Changes",
+          "type": "array"
+        },
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "score_semantics": {
+          "const": "ordinal_screening_not_probability",
+          "default": "ordinal_screening_not_probability",
+          "title": "Score Semantics",
+          "type": "string"
+        },
+        "scorer_version": {
+          "default": "legacy-screening/1",
+          "title": "Scorer Version",
+          "type": "string"
+        },
+        "unknowns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "weight": {
+          "default": 1.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "evaluator_type",
+        "score",
+        "decision"
+      ],
+      "title": "EvaluationResult",
+      "type": "object"
+    },
+    "EvaluatorType": {
+      "enum": [
+        "llm_judge",
+        "rule_engine",
+        "evidence_checker",
+        "conflict_checker",
+        "domain_expert",
+        "behavior_signal"
+      ],
+      "title": "EvaluatorType",
+      "type": "string"
+    },
+    "EvidenceNode": {
+      "additionalProperties": false,
+      "properties": {
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation"
+        },
+        "claim_text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Claim Text"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_type": {
+          "default": "unknown",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "verification_status": {
+          "default": "unverified",
+          "title": "Verification Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "quote"
+      ],
+      "title": "EvidenceNode",
+      "type": "object"
+    },
+    "EvolutionConfig": {
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "require_evidence_for_versions": {
+          "default": false,
+          "title": "Require Evidence For Versions",
+          "type": "boolean"
+        }
+      },
+      "title": "EvolutionConfig",
+      "type": "object"
+    },
+    "EvolutionEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "change_set_id": {
+          "title": "Change Set Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "event_type": {
+          "title": "Event Type",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "from_version_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "From Version Id"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_type": {
+          "title": "Target Type",
+          "type": "string"
+        },
+        "to_version_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "To Version Id"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_type",
+        "target_type",
+        "target_id",
+        "change_set_id",
+        "reason"
+      ],
+      "title": "EvolutionEvent",
+      "type": "object"
+    },
+    "ExperienceCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "applicability": {
+          "additionalProperties": true,
+          "title": "Applicability",
+          "type": "object"
+        },
+        "candidate_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Candidate Hash",
+          "type": "string"
+        },
+        "causal_status": {
+          "$ref": "#/$defs/CausalStatus"
+        },
+        "condition": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Condition",
+          "type": "string"
+        },
+        "counterexample_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Counterexample Refs",
+          "type": "array"
+        },
+        "domain": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "expected_outcome": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Expected Outcome",
+          "type": "string"
+        },
+        "handoff_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Handoff Id",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "invalidation_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Invalidation Conditions",
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/ExperienceKind"
+        },
+        "mechanism_hypothesis": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mechanism Hypothesis"
+        },
+        "parent_memory_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Parent Memory Hash",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ExperienceCandidateStatus",
+          "default": "proposed"
+        },
+        "tenant_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "uncertainty": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Uncertainty",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "handoff_id",
+        "tenant_id",
+        "domain",
+        "kind",
+        "causal_status",
+        "condition",
+        "action",
+        "expected_outcome",
+        "evidence_refs",
+        "applicability",
+        "uncertainty",
+        "parent_memory_hash",
+        "candidate_hash"
+      ],
+      "title": "ExperienceCandidate",
+      "type": "object"
+    },
+    "ExperienceCandidateStatus": {
+      "enum": [
+        "proposed",
+        "reconciled",
+        "rejected"
+      ],
+      "title": "ExperienceCandidateStatus",
+      "type": "string"
+    },
+    "ExperienceEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "automatic_release_eligible": {
+          "title": "Automatic Release Eligible",
+          "type": "boolean"
+        },
+        "candidate_task_success_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Candidate Task Success Rate",
+          "type": "number"
+        },
+        "concerns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Concerns",
+          "type": "array"
+        },
+        "counterexample_count": {
+          "minimum": 0,
+          "title": "Counterexample Count",
+          "type": "integer"
+        },
+        "cross_tenant_violations": {
+          "minimum": 0,
+          "title": "Cross Tenant Violations",
+          "type": "integer"
+        },
+        "dataset_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Dataset Hash",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/ExperienceEvaluationDecision"
+        },
+        "direct_support_count": {
+          "minimum": 0,
+          "title": "Direct Support Count",
+          "type": "integer"
+        },
+        "domain": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "evaluated_at": {
+          "title": "Evaluated At",
+          "type": "string"
+        },
+        "evaluation_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Evaluation Hash",
+          "type": "string"
+        },
+        "evaluator_bundle_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Evaluator Bundle Hash",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "negative_transfer_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Negative Transfer Rate",
+          "type": "number"
+        },
+        "parent_task_success_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Parent Task Success Rate",
+          "type": "number"
+        },
+        "regression_case_count": {
+          "minimum": 1,
+          "title": "Regression Case Count",
+          "type": "integer"
+        },
+        "revision_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Revision Id",
+          "type": "string"
+        },
+        "tenant_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "unsupported_causal_claims": {
+          "minimum": 0,
+          "title": "Unsupported Causal Claims",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "revision_id",
+        "tenant_id",
+        "domain",
+        "evaluator_bundle_hash",
+        "dataset_hash",
+        "direct_support_count",
+        "counterexample_count",
+        "regression_case_count",
+        "candidate_task_success_rate",
+        "parent_task_success_rate",
+        "negative_transfer_rate",
+        "unsupported_causal_claims",
+        "cross_tenant_violations",
+        "decision",
+        "automatic_release_eligible",
+        "evaluated_at",
+        "evaluation_hash"
+      ],
+      "title": "ExperienceEvaluation",
+      "type": "object"
+    },
+    "ExperienceEvaluationDataset": {
+      "additionalProperties": false,
+      "properties": {
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/EvaluationCase"
+          },
+          "minItems": 1,
+          "title": "Cases",
+          "type": "array"
+        },
+        "dataset_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Dataset Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cases",
+        "dataset_hash"
+      ],
+      "title": "ExperienceEvaluationDataset",
+      "type": "object"
+    },
+    "ExperienceEvaluationDecision": {
+      "enum": [
+        "accepted",
+        "rejected",
+        "needs_experiment"
+      ],
+      "title": "ExperienceEvaluationDecision",
+      "type": "string"
+    },
+    "ExperienceKind": {
+      "enum": [
+        "procedure",
+        "constraint",
+        "failure_lesson",
+        "routing_hint",
+        "boundary_condition"
+      ],
+      "title": "ExperienceKind",
+      "type": "string"
+    },
+    "ExperienceLearningBatch": {
+      "additionalProperties": false,
+      "properties": {
+        "batch_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Batch Hash",
+          "type": "string"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/ExperienceCandidate"
+          },
+          "minItems": 1,
+          "title": "Candidates",
+          "type": "array"
+        },
+        "domain": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "final_snapshot_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Final Snapshot Hash",
+          "type": "string"
+        },
+        "handoff_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Handoff Id",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "memory_binding": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Memory Binding",
+          "type": "string"
+        },
+        "revisions": {
+          "items": {
+            "$ref": "#/$defs/MemoryRevisionProposal"
+          },
+          "minItems": 1,
+          "title": "Revisions",
+          "type": "array"
+        },
+        "tenant_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "handoff_id",
+        "tenant_id",
+        "domain",
+        "memory_binding",
+        "candidates",
+        "revisions",
+        "final_snapshot_hash",
+        "batch_hash"
+      ],
+      "title": "ExperienceLearningBatch",
+      "type": "object"
+    },
+    "FailureCluster": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "failure_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failure Ids",
+          "type": "array"
+        },
+        "failure_type": {
+          "title": "Failure Type",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "default": "open",
+          "title": "Status",
+          "type": "string"
+        },
+        "suggested_improvement_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggested Improvement Type"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "failure_type",
+        "summary"
+      ],
+      "title": "FailureCluster",
+      "type": "object"
+    },
+    "FailureRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "action_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Run Id"
+        },
+        "artifact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Artifact Id"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "failure_type": {
+          "title": "Failure Type",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "intent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Intent Id"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "proposal_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Proposal Id"
+        },
+        "severity": {
+          "default": "medium",
+          "title": "Severity",
+          "type": "string"
+        },
+        "status": {
+          "default": "open",
+          "title": "Status",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "target_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Type"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "workflow_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Run Id"
+        }
+      },
+      "required": [
+        "failure_type",
+        "summary"
+      ],
+      "title": "FailureRecord",
+      "type": "object"
+    },
+    "FailuresConfig": {
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "title": "FailuresConfig",
+      "type": "object"
+    },
+    "FeedbackStatus": {
+      "enum": [
+        "received",
+        "interpreted",
+        "proposed",
+        "closed"
+      ],
+      "title": "FeedbackStatus",
+      "type": "string"
+    },
+    "FeedbackType": {
+      "enum": [
+        "correction",
+        "approval",
+        "rejection",
+        "missing_evidence",
+        "duplicate",
+        "conflict"
+      ],
+      "title": "FeedbackType",
+      "type": "string"
+    },
+    "FrozenMemoryArtifact": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Artifact Hash",
+          "type": "string"
+        },
+        "artifact_uri": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Artifact Uri",
+          "type": "string"
+        },
+        "automatic_release_eligible": {
+          "title": "Automatic Release Eligible",
+          "type": "boolean"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "distiller_prompt_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Distiller Prompt Hash",
+          "type": "string"
+        },
+        "domain": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "evaluator_bundle_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Evaluator Bundle Hash",
+          "type": "string"
+        },
+        "experience_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Experience Ids",
+          "type": "array"
+        },
+        "experiences": {
+          "items": {
+            "$ref": "#/$defs/ExperienceCandidate"
+          },
+          "minItems": 1,
+          "title": "Experiences",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "memory_binding": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Memory Binding",
+          "type": "string"
+        },
+        "parent_artifact_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Artifact Id"
+        },
+        "parent_memory_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Parent Memory Hash",
+          "type": "string"
+        },
+        "reconciler_prompt_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Reconciler Prompt Hash",
+          "type": "string"
+        },
+        "retrieval_version": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Retrieval Version",
+          "type": "string"
+        },
+        "schema_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Schema Hash",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/MemoryArtifactStatus",
+          "default": "candidate"
+        },
+        "tenant_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tenant_id",
+        "domain",
+        "memory_binding",
+        "parent_memory_hash",
+        "artifact_uri",
+        "artifact_hash",
+        "schema_hash",
+        "experience_ids",
+        "experiences",
+        "distiller_prompt_hash",
+        "reconciler_prompt_hash",
+        "evaluator_bundle_hash",
+        "retrieval_version",
+        "automatic_release_eligible",
+        "created_at"
+      ],
+      "title": "FrozenMemoryArtifact",
+      "type": "object"
+    },
+    "GenerationLLMConfig": {
+      "properties": {
+        "model": {
+          "default": "",
+          "title": "Model",
+          "type": "string"
+        },
+        "provider": {
+          "default": "openai",
+          "title": "Provider",
+          "type": "string"
+        },
+        "require_llm": {
+          "default": false,
+          "title": "Require Llm",
+          "type": "boolean"
+        }
+      },
+      "title": "GenerationLLMConfig",
+      "type": "object"
+    },
+    "ImmutableMemorySnapshot": {
+      "additionalProperties": false,
+      "description": "KEE-internal immutable view; the hash is the v3.5 parent memory hash.",
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "experiences": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/ExperienceCandidate"
+          },
+          "title": "Experiences",
+          "type": "array"
+        },
+        "memory_binding": {
+          "title": "Memory Binding",
+          "type": "string"
+        },
+        "snapshot_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Snapshot Hash",
+          "type": "string"
+        },
+        "tenant_id": {
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "domain",
+        "memory_binding",
+        "snapshot_hash"
+      ],
+      "title": "ImmutableMemorySnapshot",
+      "type": "object"
+    },
+    "ImprovementAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "target_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Type"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action_type",
+        "description"
+      ],
+      "title": "ImprovementAction",
+      "type": "object"
+    },
+    "ImprovementProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "items": {
+            "$ref": "#/$defs/ImprovementAction"
+          },
+          "title": "Actions",
+          "type": "array"
+        },
+        "base_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Version"
+        },
+        "contract_version": {
+          "default": "improvement-proposal/2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "evaluation_plan": {
+          "additionalProperties": true,
+          "title": "Evaluation Plan",
+          "type": "object"
+        },
+        "evidence_snapshot_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Snapshot Hash"
+        },
+        "failure_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failure Ids",
+          "type": "array"
+        },
+        "guardrails": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Guardrails",
+          "type": "array"
+        },
+        "hypothesis": {
+          "default": "",
+          "title": "Hypothesis",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "improvement_type": {
+          "title": "Improvement Type",
+          "type": "string"
+        },
+        "intent_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Intent Ids",
+          "type": "array"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "rollback_plan": {
+          "additionalProperties": true,
+          "title": "Rollback Plan",
+          "type": "object"
+        },
+        "status": {
+          "default": "pending_review",
+          "title": "Status",
+          "type": "string"
+        },
+        "success_metrics": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Success Metrics",
+          "type": "array"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "improvement_type",
+        "title",
+        "description"
+      ],
+      "title": "ImprovementProposal",
+      "type": "object"
+    },
+    "ImprovementReview": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "decision": {
+          "title": "Decision",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "improvement_id": {
+          "title": "Improvement Id",
+          "type": "string"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        },
+        "reviewer": {
+          "default": "human",
+          "title": "Reviewer",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "improvement_id",
+        "decision"
+      ],
+      "title": "ImprovementReview",
+      "type": "object"
+    },
+    "ImprovementsConfig": {
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "require_review": {
+          "default": true,
+          "title": "Require Review",
+          "type": "boolean"
+        }
+      },
+      "title": "ImprovementsConfig",
+      "type": "object"
+    },
+    "IntentConfig": {
+      "properties": {
+        "detector_provider": {
+          "default": "deterministic",
+          "title": "Detector Provider",
+          "type": "string"
+        },
+        "register_defaults": {
+          "default": true,
+          "title": "Register Defaults",
+          "type": "boolean"
+        }
+      },
+      "title": "IntentConfig",
+      "type": "object"
+    },
+    "IntentPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "default_skill_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Default Skill Ids",
+          "type": "array"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "intent_type": {
+          "title": "Intent Type",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "success_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Success Criteria",
+          "type": "array"
+        },
+        "trigger_terms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Trigger Terms",
+          "type": "array"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent_type",
+        "description"
+      ],
+      "title": "IntentPattern",
+      "type": "object"
+    },
+    "JudgeConfig": {
+      "properties": {
+        "api_key_env": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api Key Env"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "model": {
+          "default": "mock-judge",
+          "title": "Model",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "provider": {
+          "default": "mock",
+          "title": "Provider",
+          "type": "string"
+        },
+        "weight": {
+          "default": 1.0,
+          "minimum": 0.0,
+          "title": "Weight",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "JudgeConfig",
+      "type": "object"
+    },
+    "KGIntegrationConfig": {
+      "properties": {
+        "enable_direct_adapter": {
+          "default": false,
+          "title": "Enable Direct Adapter",
+          "type": "boolean"
+        },
+        "project_path": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Path"
+        },
+        "workspace": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workspace"
+        }
+      },
+      "title": "KGIntegrationConfig",
+      "type": "object"
+    },
+    "KnowledgeEvolutionCycle": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "decision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Decision Ids",
+          "type": "array"
+        },
+        "evaluation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evaluation Ids",
+          "type": "array"
+        },
+        "evolution_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evolution Event Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "mape_cycle_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mape Cycle Id"
+        },
+        "proposal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Proposal Ids",
+          "type": "array"
+        },
+        "signal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Signal Ids",
+          "type": "array"
+        },
+        "status": {
+          "default": "completed",
+          "title": "Status",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "title": "KnowledgeEvolutionCycle",
+      "type": "object"
+    },
+    "KnowledgeVersion": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "snapshot": {
+          "additionalProperties": true,
+          "title": "Snapshot",
+          "type": "object"
+        },
+        "status": {
+          "default": "active",
+          "title": "Status",
+          "type": "string"
+        },
+        "supersedes_version_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes Version Id"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_type": {
+          "title": "Target Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "target_type",
+        "target_id",
+        "version",
+        "reason"
+      ],
+      "title": "KnowledgeVersion",
+      "type": "object"
+    },
+    "LearnedPattern": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Examples",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "pattern_type": {
+          "title": "Pattern Type",
+          "type": "string"
+        },
+        "source_trace_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Trace Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ReviewStatus",
+          "default": "pending"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pattern_type",
+        "name",
+        "description"
+      ],
+      "title": "LearnedPattern",
+      "type": "object"
+    },
+    "LearningDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "decision": {
+          "$ref": "#/$defs/LearningDecisionType"
+        },
+        "final_score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Final Score",
+          "type": "number"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "required_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Actions",
+          "type": "array"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "decision",
+        "reason",
+        "final_score"
+      ],
+      "title": "LearningDecision",
+      "type": "object"
+    },
+    "LearningDecisionType": {
+      "enum": [
+        "auto_apply",
+        "pending_review",
+        "need_more_evidence",
+        "conflict_review",
+        "reject"
+      ],
+      "title": "LearningDecisionType",
+      "type": "string"
+    },
+    "LearningSessionStatus": {
+      "enum": [
+        "planned",
+        "running",
+        "suspended",
+        "completed",
+        "failed"
+      ],
+      "title": "LearningSessionStatus",
+      "type": "string"
+    },
+    "LearningSignal": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "priority": {
+          "default": 5,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "signal_type": {
+          "$ref": "#/$defs/SignalType"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "signal_type",
+        "summary"
+      ],
+      "title": "LearningSignal",
+      "type": "object"
+    },
+    "LearningStage": {
+      "enum": [
+        "broad",
+        "deep"
+      ],
+      "title": "LearningStage",
+      "type": "string"
+    },
+    "LoopsConfig": {
+      "properties": {
+        "agent_enabled": {
+          "default": true,
+          "title": "Agent Enabled",
+          "type": "boolean"
+        },
+        "knowledge_enabled": {
+          "default": true,
+          "title": "Knowledge Enabled",
+          "type": "boolean"
+        },
+        "skill_enabled": {
+          "default": true,
+          "title": "Skill Enabled",
+          "type": "boolean"
+        }
+      },
+      "title": "LoopsConfig",
+      "type": "object"
+    },
+    "MAPEAnalysis": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "high_priority_count": {
+          "default": 0,
+          "title": "High Priority Count",
+          "type": "integer"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "impact_level": {
+          "default": "low",
+          "title": "Impact Level",
+          "type": "string"
+        },
+        "rationale": {
+          "default": "",
+          "title": "Rationale",
+          "type": "string"
+        },
+        "recommended_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Recommended Actions",
+          "type": "array"
+        },
+        "requires_review": {
+          "default": false,
+          "title": "Requires Review",
+          "type": "boolean"
+        },
+        "signal_count": {
+          "default": 0,
+          "title": "Signal Count",
+          "type": "integer"
+        },
+        "signal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Signal Ids",
+          "type": "array"
+        },
+        "signal_types": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Signal Types",
+          "type": "array"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "title": "MAPEAnalysis",
+      "type": "object"
+    },
+    "MAPEConfig": {
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "title": "MAPEConfig",
+      "type": "object"
+    },
+    "MAPECycle": {
+      "additionalProperties": false,
+      "properties": {
+        "action_run_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Action Run Ids",
+          "type": "array"
+        },
+        "analysis": {
+          "additionalProperties": true,
+          "title": "Analysis",
+          "type": "object"
+        },
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "decision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Decision Ids",
+          "type": "array"
+        },
+        "evaluation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evaluation Ids",
+          "type": "array"
+        },
+        "evolution_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evolution Event Ids",
+          "type": "array"
+        },
+        "execution": {
+          "additionalProperties": true,
+          "title": "Execution",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "learned": {
+          "additionalProperties": true,
+          "title": "Learned",
+          "type": "object"
+        },
+        "observation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Observation Ids",
+          "type": "array"
+        },
+        "plan": {
+          "additionalProperties": true,
+          "title": "Plan",
+          "type": "object"
+        },
+        "proposal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Proposal Ids",
+          "type": "array"
+        },
+        "status": {
+          "default": "completed",
+          "title": "Status",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "title": "MAPECycle",
+      "type": "object"
+    },
+    "MAPEExecution": {
+      "additionalProperties": false,
+      "properties": {
+        "action_run_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Action Run Ids",
+          "type": "array"
+        },
+        "artifact_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Artifact Ids",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "decision_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Decision Ids",
+          "type": "array"
+        },
+        "errors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Errors",
+          "type": "array"
+        },
+        "evaluation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evaluation Ids",
+          "type": "array"
+        },
+        "evolution_event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evolution Event Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "plan_id": {
+          "title": "Plan Id",
+          "type": "string"
+        },
+        "proposal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Proposal Ids",
+          "type": "array"
+        },
+        "status": {
+          "default": "completed",
+          "title": "Status",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "plan_id"
+      ],
+      "title": "MAPEExecution",
+      "type": "object"
+    },
+    "MAPEObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "signal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Signal Ids",
+          "type": "array"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "title": "MAPEObservation",
+      "type": "object"
+    },
+    "MAPEPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "analysis_id": {
+          "title": "Analysis Id",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "requires_review": {
+          "default": false,
+          "title": "Requires Review",
+          "type": "boolean"
+        },
+        "steps": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "analysis_id"
+      ],
+      "title": "MAPEPlan",
+      "type": "object"
+    },
+    "MemoryArtifactStatus": {
+      "enum": [
+        "candidate",
+        "replay",
+        "shadow",
+        "canary10",
+        "canary50",
+        "active",
+        "rolled_back",
+        "rejected"
+      ],
+      "title": "MemoryArtifactStatus",
+      "type": "string"
+    },
+    "MemoryDraft": {
+      "additionalProperties": false,
+      "properties": {
+        "applied_at": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Applied At"
+        },
+        "base_hash": {
+          "title": "Base Hash",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "proposed_content": {
+          "title": "Proposed Content",
+          "type": "string"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "rejected_at": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rejected At"
+        },
+        "status": {
+          "default": "pending_review",
+          "title": "Status",
+          "type": "string"
+        },
+        "target_path": {
+          "title": "Target Path",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_path",
+        "base_hash",
+        "proposed_content",
+        "rationale"
+      ],
+      "title": "MemoryDraft",
+      "type": "object"
+    },
+    "MemoryFile": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "hash": {
+          "title": "Hash",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "subject_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject Id"
+        },
+        "updated_at": {
+          "title": "Updated At"
+        }
+      },
+      "required": [
+        "path",
+        "scope",
+        "hash"
+      ],
+      "title": "MemoryFile",
+      "type": "object"
+    },
+    "MemoryReleaseTarget": {
+      "additionalProperties": false,
+      "description": "Read-only deployment target contract; KEE never activates it.",
+      "properties": {
+        "baseline_artifact_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Baseline Artifact Hash",
+          "type": "string"
+        },
+        "baseline_artifact_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Baseline Artifact Id",
+          "type": "string"
+        },
+        "candidate_artifact_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Candidate Artifact Hash",
+          "type": "string"
+        },
+        "candidate_artifact_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Candidate Artifact Id",
+          "type": "string"
+        },
+        "distiller_prompt_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Distiller Prompt Hash",
+          "type": "string"
+        },
+        "domain": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "evaluator_bundle_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Evaluator Bundle Hash",
+          "type": "string"
+        },
+        "memory_binding": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Memory Binding",
+          "type": "string"
+        },
+        "policy_version": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Policy Version",
+          "type": "string"
+        },
+        "protocol_schema_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Protocol Schema Hash",
+          "type": "string"
+        },
+        "reconciler_prompt_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Reconciler Prompt Hash",
+          "type": "string"
+        },
+        "retrieval_version": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Retrieval Version",
+          "type": "string"
+        },
+        "service_image_digests": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "minProperties": 1,
+          "title": "Service Image Digests",
+          "type": "object"
+        },
+        "tenant_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tenant_id",
+        "domain",
+        "memory_binding",
+        "baseline_artifact_id",
+        "baseline_artifact_hash",
+        "candidate_artifact_id",
+        "candidate_artifact_hash",
+        "protocol_schema_hash",
+        "service_image_digests",
+        "distiller_prompt_hash",
+        "reconciler_prompt_hash",
+        "evaluator_bundle_hash",
+        "retrieval_version",
+        "policy_version"
+      ],
+      "title": "MemoryReleaseTarget",
+      "type": "object"
+    },
+    "MemoryRevisionOperation": {
+      "enum": [
+        "add",
+        "qualify",
+        "supersede",
+        "retract",
+        "no_change"
+      ],
+      "title": "MemoryRevisionOperation",
+      "type": "string"
+    },
+    "MemoryRevisionProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Candidate Ids",
+          "type": "array"
+        },
+        "conflicts_with": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Conflicts With",
+          "type": "array"
+        },
+        "domain": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "memory_binding": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Memory Binding",
+          "type": "string"
+        },
+        "operation": {
+          "$ref": "#/$defs/MemoryRevisionOperation"
+        },
+        "parent_memory_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Parent Memory Hash",
+          "type": "string"
+        },
+        "proposed_snapshot_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Proposed Snapshot Hash",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "revision_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Revision Hash",
+          "type": "string"
+        },
+        "target_experience_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Experience Id"
+        },
+        "tenant_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "tenant_id",
+        "domain",
+        "memory_binding",
+        "parent_memory_hash",
+        "candidate_ids",
+        "operation",
+        "rationale",
+        "proposed_snapshot_hash",
+        "revision_hash"
+      ],
+      "title": "MemoryRevisionProposal",
+      "type": "object"
+    },
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": true,
+          "title": "Details",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "score",
+        "passed"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    },
+    "MonitorEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "event_type": {
+          "title": "Event Type",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "new_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Hash"
+        },
+        "new_mtime": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Mtime"
+        },
+        "old_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Old Hash"
+        },
+        "old_mtime": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Old Mtime"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "root_path": {
+          "title": "Root Path",
+          "type": "string"
+        },
+        "signal_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Signal Id"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "root_path",
+        "path",
+        "event_type"
+      ],
+      "title": "MonitorEvent",
+      "type": "object"
+    },
+    "MonitorSnapshot": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "event_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Event Ids",
+          "type": "array"
+        },
+        "files": {
+          "additionalProperties": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Files",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "root_path": {
+          "title": "Root Path",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "root_path"
+      ],
+      "title": "MonitorSnapshot",
+      "type": "object"
+    },
+    "OperationReceipt": {
+      "properties": {
+        "completed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completed At"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "input_hash": {
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "output": {
+          "additionalProperties": true,
+          "title": "Output",
+          "type": "object"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "running",
+            "succeeded",
+            "insufficient",
+            "degraded",
+            "failed",
+            "interrupted",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "idempotency_key",
+        "operation",
+        "input_hash",
+        "status",
+        "started_at"
+      ],
+      "title": "OperationReceipt",
+      "type": "object"
+    },
+    "PermissionProfile": {
+      "properties": {
+        "approval_required": {
+          "default": false,
+          "title": "Approval Required",
+          "type": "boolean"
+        },
+        "environment_allowlist": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Environment Allowlist",
+          "type": "array"
+        },
+        "mutates": {
+          "default": false,
+          "title": "Mutates",
+          "type": "boolean"
+        },
+        "network_access": {
+          "default": false,
+          "title": "Network Access",
+          "type": "boolean"
+        },
+        "readable_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Readable Roots",
+          "type": "array"
+        },
+        "writable_roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Writable Roots",
+          "type": "array"
+        }
+      },
+      "title": "PermissionProfile",
+      "type": "object"
+    },
+    "PracticeRun": {
+      "additionalProperties": false,
+      "properties": {
+        "actor_handoff_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor Handoff Id"
+        },
+        "curriculum_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Curriculum Id",
+          "type": "string"
+        },
+        "domain": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Domain",
+          "type": "string"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ended At"
+        },
+        "id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "memory_snapshot_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Memory Snapshot Hash",
+          "type": "string"
+        },
+        "outcome_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Fa-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome Hash"
+        },
+        "practice_task_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Practice Task Id",
+          "type": "string"
+        },
+        "run_hash": {
+          "pattern": "^[A-Fa-f0-9]{64}$",
+          "title": "Run Hash",
+          "type": "string"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/LearningSessionStatus"
+        },
+        "tenant_id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Tenant Id",
+          "type": "string"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskVerdict"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "verifier_report_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Fa-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verifier Report Hash"
+        }
+      },
+      "required": [
+        "id",
+        "curriculum_id",
+        "practice_task_id",
+        "tenant_id",
+        "domain",
+        "memory_snapshot_hash",
+        "status",
+        "started_at",
+        "run_hash"
+      ],
+      "title": "PracticeRun",
+      "type": "object"
+    },
+    "PracticeTask": {
+      "additionalProperties": false,
+      "properties": {
+        "allowed_internal_actions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Allowed Internal Actions",
+          "type": "array"
+        },
+        "discriminates_hypotheses": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Discriminates Hypotheses",
+          "type": "array"
+        },
+        "fixture_refs": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Fixture Refs",
+          "type": "array"
+        },
+        "id": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "objective": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "requires_target_retry": {
+          "title": "Requires Target Retry",
+          "type": "boolean"
+        },
+        "sequence": {
+          "minimum": 1,
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "success_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Success Criteria",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "sequence",
+        "objective",
+        "fixture_refs",
+        "allowed_internal_actions",
+        "success_criteria",
+        "discriminates_hypotheses",
+        "requires_target_retry"
+      ],
+      "title": "PracticeTask",
+      "type": "object"
+    },
+    "ProposalStatus": {
+      "enum": [
+        "draft",
+        "pending_review",
+        "need_more_evidence",
+        "conflict_review",
+        "approved",
+        "rejected",
+        "applied"
+      ],
+      "title": "ProposalStatus",
+      "type": "string"
+    },
+    "ProposalType": {
+      "enum": [
+        "create_claim",
+        "update_claim",
+        "retire_claim",
+        "update_relation",
+        "merge_entity",
+        "add_evidence",
+        "update_wiki_page",
+        "schema_change",
+        "pattern_proposal"
+      ],
+      "title": "ProposalType",
+      "type": "string"
+    },
+    "ReasoningStep": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order",
+        "description"
+      ],
+      "title": "ReasoningStep",
+      "type": "object"
+    },
+    "ReasoningTrace": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "final_answer": {
+          "title": "Final Answer",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "reasoning_steps": {
+          "items": {
+            "$ref": "#/$defs/ReasoningStep"
+          },
+          "title": "Reasoning Steps",
+          "type": "array"
+        },
+        "reusable": {
+          "default": false,
+          "title": "Reusable",
+          "type": "boolean"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "used_claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Used Claim Ids",
+          "type": "array"
+        },
+        "used_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Used Evidence Ids",
+          "type": "array"
+        },
+        "used_relation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Used Relation Ids",
+          "type": "array"
+        },
+        "user_reaction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Reaction"
+        }
+      },
+      "required": [
+        "question",
+        "final_answer"
+      ],
+      "title": "ReasoningTrace",
+      "type": "object"
+    },
+    "ReasoningTraceCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "final_answer": {
+          "title": "Final Answer",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "reasoning_steps": {
+          "items": {
+            "$ref": "#/$defs/ReasoningStep"
+          },
+          "title": "Reasoning Steps",
+          "type": "array"
+        },
+        "reusable": {
+          "default": false,
+          "title": "Reusable",
+          "type": "boolean"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "used_claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Used Claim Ids",
+          "type": "array"
+        },
+        "used_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Used Evidence Ids",
+          "type": "array"
+        },
+        "used_relation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Used Relation Ids",
+          "type": "array"
+        },
+        "user_reaction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "User Reaction"
+        }
+      },
+      "required": [
+        "question",
+        "final_answer"
+      ],
+      "title": "ReasoningTraceCreate",
+      "type": "object"
+    },
+    "RelationEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "object_id": {
+          "title": "Object Id",
+          "type": "string"
+        },
+        "predicate": {
+          "title": "Predicate",
+          "type": "string"
+        },
+        "subject_id": {
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        }
+      },
+      "required": [
+        "subject_id",
+        "predicate",
+        "object_id"
+      ],
+      "title": "RelationEdge",
+      "type": "object"
+    },
+    "ReplyV35": {
+      "additionalProperties": false,
+      "properties": {
+        "command_id": {
+          "title": "Command Id",
+          "type": "string"
+        },
+        "input_hash": {
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "lease_token": {
+          "title": "Lease Token",
+          "type": "integer"
+        },
+        "metadata": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Metadata"
+        },
+        "output": {
+          "title": "Output"
+        },
+        "protocol_version": {
+          "const": "3.5",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Usage"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "command_id",
+        "input_hash",
+        "lease_token",
+        "output"
+      ],
+      "title": "ReplyV35",
+      "type": "object"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "retired"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "RuntimeCommand": {
+      "properties": {
+        "command_id": {
+          "title": "Command Id",
+          "type": "string"
+        },
+        "correlation_id": {
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "deadline_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deadline At"
+        },
+        "decision_id": {
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "engine": {
+          "enum": [
+            "llm-claw",
+            "llm-kg",
+            "llm-kee"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "idempotency_key": {
+          "title": "Idempotency Key",
+          "type": "string"
+        },
+        "input": {
+          "additionalProperties": true,
+          "title": "Input",
+          "type": "object"
+        },
+        "input_hash": {
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "permission_profile": {
+          "$ref": "#/$defs/PermissionProfile"
+        },
+        "protocol_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "step_id": {
+          "title": "Step Id",
+          "type": "string"
+        },
+        "tenant_context": {
+          "$ref": "#/$defs/TenantContext"
+        }
+      },
+      "required": [
+        "command_id",
+        "correlation_id",
+        "decision_id",
+        "run_id",
+        "step_id",
+        "engine",
+        "operation",
+        "idempotency_key",
+        "input_hash",
+        "permission_profile"
+      ],
+      "title": "RuntimeCommand",
+      "type": "object"
+    },
+    "RuntimeError": {
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "retryable": {
+          "default": false,
+          "title": "Retryable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "title": "RuntimeError",
+      "type": "object"
+    },
+    "RuntimeEvent": {
+      "properties": {
+        "correlation_id": {
+          "title": "Correlation Id",
+          "type": "string"
+        },
+        "decision_id": {
+          "title": "Decision Id",
+          "type": "string"
+        },
+        "engine": {
+          "enum": [
+            "nox",
+            "llm-claw",
+            "llm-kg",
+            "llm-kee",
+            "human"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuntimeError"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "run.started",
+            "run.completed",
+            "run.failed",
+            "step.started",
+            "step.progress",
+            "step.completed",
+            "step.failed",
+            "approval.requested",
+            "approval.resolved",
+            "artifact.created",
+            "heartbeat",
+            "migration.snapshot"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "occurred_at": {
+          "title": "Occurred At",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "protocol_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Protocol Version",
+          "type": "string"
+        },
+        "references": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            ]
+          },
+          "title": "References",
+          "type": "object"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "sequence": {
+          "title": "Sequence",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "running",
+            "succeeded",
+            "insufficient",
+            "degraded",
+            "failed",
+            "interrupted",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "step_id": {
+          "title": "Step Id",
+          "type": "string"
+        },
+        "tenant_context": {
+          "$ref": "#/$defs/TenantContext"
+        }
+      },
+      "required": [
+        "sequence",
+        "correlation_id",
+        "decision_id",
+        "run_id",
+        "step_id",
+        "engine",
+        "operation",
+        "kind",
+        "status"
+      ],
+      "title": "RuntimeEvent",
+      "type": "object"
+    },
+    "SchemaSuggestion": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "element_name": {
+          "title": "Element Name",
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Examples",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "proposed_schema": {
+          "additionalProperties": true,
+          "title": "Proposed Schema",
+          "type": "object"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/ReviewStatus",
+          "default": "pending"
+        },
+        "suggestion_type": {
+          "title": "Suggestion Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "suggestion_type",
+        "element_name",
+        "rationale"
+      ],
+      "title": "SchemaSuggestion",
+      "type": "object"
+    },
+    "Settings": {
+      "properties": {
+        "actions": {
+          "$ref": "#/$defs/ActionsConfig"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/EvaluationConfig"
+        },
+        "evolution": {
+          "$ref": "#/$defs/EvolutionConfig"
+        },
+        "failures": {
+          "$ref": "#/$defs/FailuresConfig"
+        },
+        "generation_llm": {
+          "$ref": "#/$defs/GenerationLLMConfig"
+        },
+        "improvements": {
+          "$ref": "#/$defs/ImprovementsConfig"
+        },
+        "intent": {
+          "$ref": "#/$defs/IntentConfig"
+        },
+        "kg": {
+          "$ref": "#/$defs/KGIntegrationConfig"
+        },
+        "loops": {
+          "$ref": "#/$defs/LoopsConfig"
+        },
+        "mape": {
+          "$ref": "#/$defs/MAPEConfig"
+        },
+        "runtime_mode": {
+          "default": "standalone",
+          "title": "Runtime Mode",
+          "type": "string"
+        },
+        "skills": {
+          "$ref": "#/$defs/SkillsConfig"
+        },
+        "workflows": {
+          "$ref": "#/$defs/WorkflowsConfig"
+        },
+        "workspace": {
+          "default": ".",
+          "format": "path",
+          "title": "Workspace",
+          "type": "string"
+        }
+      },
+      "title": "Settings",
+      "type": "object"
+    },
+    "SignalType": {
+      "enum": [
+        "feedback",
+        "reasoning_trace",
+        "new_source",
+        "graph_conflict",
+        "low_confidence_claim",
+        "schema_gap",
+        "orphan_node",
+        "duplicate_entity"
+      ],
+      "title": "SignalType",
+      "type": "string"
+    },
+    "SkillDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "evaluation_metrics": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evaluation Metrics",
+          "type": "array"
+        },
+        "failure_modes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failure Modes",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "outputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Outputs",
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "use_cases": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Use Cases",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "title": "SkillDefinition",
+      "type": "object"
+    },
+    "SkillPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "input_payload": {
+          "additionalProperties": true,
+          "title": "Input Payload",
+          "type": "object"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "skill_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skill Ids",
+          "type": "array"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type",
+        "rationale"
+      ],
+      "title": "SkillPlan",
+      "type": "object"
+    },
+    "SkillSelectionCycle": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evaluation_record_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evaluation Record Ids",
+          "type": "array"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "improvement_proposal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Improvement Proposal Ids",
+          "type": "array"
+        },
+        "skill_plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Skill Plan Id"
+        },
+        "status": {
+          "default": "completed",
+          "title": "Status",
+          "type": "string"
+        },
+        "task_intent_id": {
+          "title": "Task Intent Id",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "workflow_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Id"
+        },
+        "workflow_run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Workflow Run Id"
+        }
+      },
+      "required": [
+        "task_intent_id"
+      ],
+      "title": "SkillSelectionCycle",
+      "type": "object"
+    },
+    "SkillsConfig": {
+      "properties": {
+        "register_defaults": {
+          "default": true,
+          "title": "Register Defaults",
+          "type": "boolean"
+        }
+      },
+      "title": "SkillsConfig",
+      "type": "object"
+    },
+    "SourceRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        },
+        "observed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed At"
+        },
+        "source_type": {
+          "default": "unknown",
+          "title": "Source Type",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "uri": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uri"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "title": "SourceRecord",
+      "type": "object"
+    },
+    "TargetType": {
+      "enum": [
+        "claim",
+        "entity",
+        "relation",
+        "evidence",
+        "wiki_page",
+        "schema",
+        "pattern"
+      ],
+      "title": "TargetType",
+      "type": "string"
+    },
+    "TaskIntent": {
+      "additionalProperties": false,
+      "properties": {
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "intent_type": {
+          "title": "Intent Type",
+          "type": "string"
+        },
+        "matched_pattern_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Matched Pattern Ids",
+          "type": "array"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "success_criteria": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Success Criteria",
+          "type": "array"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent_type",
+        "task_type"
+      ],
+      "title": "TaskIntent",
+      "type": "object"
+    },
+    "TaskVerdict": {
+      "enum": [
+        "pass",
+        "fail"
+      ],
+      "title": "TaskVerdict",
+      "type": "string"
+    },
+    "TenantContext": {
+      "properties": {
+        "actor_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Actor Id"
+        },
+        "organization_id": {
+          "default": "local",
+          "title": "Organization Id",
+          "type": "string"
+        },
+        "workspace_id": {
+          "default": "default",
+          "title": "Workspace Id",
+          "type": "string"
+        }
+      },
+      "title": "TenantContext",
+      "type": "object"
+    },
+    "UpdatePlan": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "operation": {
+          "title": "Operation",
+          "type": "string"
+        },
+        "payload": {
+          "additionalProperties": true,
+          "title": "Payload",
+          "type": "object"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "target_type": {
+          "title": "Target Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "operation",
+        "target_type",
+        "payload"
+      ],
+      "title": "UpdatePlan",
+      "type": "object"
+    },
+    "UpdateProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "base_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Version"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "contract_version": {
+          "const": "improvement-proposal/2.0",
+          "default": "improvement-proposal/2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evaluation_plan": {
+          "additionalProperties": true,
+          "title": "Evaluation Plan",
+          "type": "object"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "evidence_snapshot_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Snapshot Hash"
+        },
+        "guardrails": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Guardrails",
+          "type": "array"
+        },
+        "hypothesis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hypothesis"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "proposal_type": {
+          "$ref": "#/$defs/ProposalType"
+        },
+        "proposed_change": {
+          "additionalProperties": true,
+          "title": "Proposed Change",
+          "type": "object"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "rollback_plan": {
+          "additionalProperties": true,
+          "title": "Rollback Plan",
+          "type": "object"
+        },
+        "source_signal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Signal Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ProposalStatus",
+          "default": "draft"
+        },
+        "success_metrics": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Success Metrics",
+          "type": "array"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "target_type": {
+          "$ref": "#/$defs/TargetType"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_type",
+        "target_type",
+        "title",
+        "rationale"
+      ],
+      "title": "UpdateProposal",
+      "type": "object"
+    },
+    "UpdateProposalCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "base_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Version"
+        },
+        "confidence": {
+          "default": 0.5,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "contract_version": {
+          "const": "improvement-proposal/2.0",
+          "default": "improvement-proposal/2.0",
+          "title": "Contract Version",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "evaluation_plan": {
+          "additionalProperties": true,
+          "title": "Evaluation Plan",
+          "type": "object"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "evidence_snapshot_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Snapshot Hash"
+        },
+        "guardrails": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Guardrails",
+          "type": "array"
+        },
+        "hypothesis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hypothesis"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "proposal_type": {
+          "$ref": "#/$defs/ProposalType"
+        },
+        "proposed_change": {
+          "additionalProperties": true,
+          "title": "Proposed Change",
+          "type": "object"
+        },
+        "rationale": {
+          "title": "Rationale",
+          "type": "string"
+        },
+        "rollback_plan": {
+          "additionalProperties": true,
+          "title": "Rollback Plan",
+          "type": "object"
+        },
+        "source_signal_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Signal Ids",
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ProposalStatus",
+          "default": "draft"
+        },
+        "success_metrics": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Success Metrics",
+          "type": "array"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "target_type": {
+          "$ref": "#/$defs/TargetType"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "proposal_type",
+        "target_type",
+        "title",
+        "rationale"
+      ],
+      "title": "UpdateProposalCreate",
+      "type": "object"
+    },
+    "UserFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "feedback_type": {
+          "$ref": "#/$defs/FeedbackType"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "new_value": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Value"
+        },
+        "old_value": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Old Value"
+        },
+        "source_user": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source User"
+        },
+        "status": {
+          "$ref": "#/$defs/FeedbackStatus",
+          "default": "received"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "target_type": {
+          "$ref": "#/$defs/TargetType"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_type",
+        "feedback_type"
+      ],
+      "title": "UserFeedback",
+      "type": "object"
+    },
+    "UserFeedbackCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "comment": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "feedback_type": {
+          "$ref": "#/$defs/FeedbackType"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "new_value": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Value"
+        },
+        "old_value": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Old Value"
+        },
+        "source_user": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source User"
+        },
+        "status": {
+          "$ref": "#/$defs/FeedbackStatus",
+          "default": "received"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "target_type": {
+          "$ref": "#/$defs/TargetType"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target_type",
+        "feedback_type"
+      ],
+      "title": "UserFeedbackCreate",
+      "type": "object"
+    },
+    "ValidationResult": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "issues": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Issues",
+          "type": "array"
+        },
+        "metrics": {
+          "items": {
+            "$ref": "#/$defs/MetricResult"
+          },
+          "title": "Metrics",
+          "type": "array"
+        },
+        "target_id": {
+          "title": "Target Id",
+          "type": "string"
+        },
+        "target_type": {
+          "title": "Target Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "valid": {
+          "title": "Valid",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "target_type",
+        "target_id",
+        "valid"
+      ],
+      "title": "ValidationResult",
+      "type": "object"
+    },
+    "WorkflowDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "constraints": {
+          "additionalProperties": true,
+          "title": "Constraints",
+          "type": "object"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "input_payload": {
+          "additionalProperties": true,
+          "title": "Input Payload",
+          "type": "object"
+        },
+        "skill_sequence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Skill Sequence",
+          "type": "array"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_type"
+      ],
+      "title": "WorkflowDefinition",
+      "type": "object"
+    },
+    "WorkflowRun": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "output": {
+          "additionalProperties": true,
+          "title": "Output",
+          "type": "object"
+        },
+        "status": {
+          "default": "pending",
+          "title": "Status",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/WorkflowStep"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "task_type": {
+          "title": "Task Type",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "workflow_id": {
+          "title": "Workflow Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "workflow_id",
+        "task_type"
+      ],
+      "title": "WorkflowRun",
+      "type": "object"
+    },
+    "WorkflowStep": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": true,
+          "title": "Inputs",
+          "type": "object"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "order": {
+          "title": "Order",
+          "type": "integer"
+        },
+        "output": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output"
+        },
+        "skill_id": {
+          "title": "Skill Id",
+          "type": "string"
+        },
+        "status": {
+          "default": "pending",
+          "title": "Status",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order",
+        "skill_id",
+        "name"
+      ],
+      "title": "WorkflowStep",
+      "type": "object"
+    },
+    "WorkflowsConfig": {
+      "properties": {
+        "record_step_outputs": {
+          "default": true,
+          "title": "Record Step Outputs",
+          "type": "boolean"
+        }
+      },
+      "title": "WorkflowsConfig",
+      "type": "object"
+    }
+  }
+}

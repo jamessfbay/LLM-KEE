@@ -1,0 +1,32 @@
+[package]
+name = "llm-kee"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.98"
+default-run = "llm-kee"
+repository = "https://github.com/jamessfbay/LLM-KEE"
+include = [
+  "/Cargo.toml", "/Cargo.lock", "/README.md", "/rust-toolchain.toml",
+  "/config/*.json", "/config/*.example", "/src/**/*.rs",
+  "/tests/*.rs", "/tests/fixtures/*", "/examples/**/*.json", "/examples/*.rs",
+]
+description = "Knowledge evolution and governed experience learning for NOX"
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+chrono = "0.4"
+clap = {version = "4", features = ["derive","env","string"]}
+jsonschema = {version = "0.53", default-features = false}
+regex = "1"
+reqwest = {version = "0.12", default-features = false, features = ["blocking","json","rustls-tls"]}
+ryu-js = "1"
+serde_json = {version = "1", features = ["float_roundtrip"]}
+sha2 = "0.10"
+subtle = "2"
+tempfile = "3"
+tokio = {version = "1", features = ["rt-multi-thread","macros","net","signal"]}
+toml = "0.8"
+uuid = {version = "1", features = ["v4"]}
+walkdir = "2"
+ctrlc = "3"
