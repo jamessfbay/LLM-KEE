@@ -328,3 +328,25 @@ fn judge_unavailable_and_generation_required_fail_safely() -> Result<()> {
     );
     Ok(())
 }
+
+#[test]
+fn repair_experiment_is_advisory_and_bounded() -> Result<()> {
+    let dir = tempfile::tempdir()?;
+    let e = Engine::open(dir.path())?;
+    for (kind, after, eligible) in [
+        ("repair_stalled", 2, true),
+        ("repair_stalled", 1, false),
+        ("repair_stalled", 3, false),
+        ("workflow_step_error", 2, false),
+    ] {
+        let f=e.failure(&json!({"failure_type":kind,"target_type":"workflow","target_id":"example/repair#7","workflow_run_id":"ctoloop-run-1","policy":{"max_iterations":3,"replan_after_stalls":after}}))?;
+        let p = e.improve(f["id"].as_str().unwrap())?;
+        assert_eq!(p["status"], "pending_review");
+        let patch = &p["actions"][0]["payload"]["candidate_patch"];
+        assert_eq!(patch.is_object(), eligible);
+        if eligible {
+            assert_eq!(*patch, json!({"max_iterations":3,"replan_after_stalls":1}));
+        }
+    }
+    Ok(())
+}

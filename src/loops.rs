@@ -1,6 +1,10 @@
 use super::*;
 fn remedy(t: &str) -> (&'static str, &'static str) {
     match t {
+        "repair_stalled" => (
+            "adjust_repair_policy",
+            "Test earlier replanning without relaxing validation or increasing the repair budget.",
+        ),
         "missing_source" => (
             "add_source_ingestion",
             "Add or configure source ingestion for the missing data.",
@@ -153,13 +157,43 @@ impl Engine {
         let f = self.get("failure_records", key)?;
         let t = s(&f["failure_type"]);
         let (k, description) = remedy(t);
-        let action=self.put("improvement_actions",json!({
-            "action_type": k,
-            "target_type": f["target_type"],
-            "target_id": f["target_id"],
-            "description": description,
-            "payload": merge(select(&f,&["failure_type","artifact_id","proposal_id","workflow_run_id","action_run_id"]),json!({"failure_id":key}))
-        }))?;
+        let mut payload = merge(
+            select(
+                &f,
+                &[
+                    "failure_type",
+                    "artifact_id",
+                    "proposal_id",
+                    "workflow_run_id",
+                    "action_run_id",
+                ],
+            ),
+            json!({"failure_id":key}),
+        );
+        // A classified stall can suggest a bounded experiment. Other failures
+        // still follow the generic review path, never an executable prompt.
+        if t == "repair_stalled" {
+            let policy = &f["payload"]["policy"];
+            if let (Some(limit), Some(after)) = (
+                policy["max_iterations"].as_u64(),
+                policy["replan_after_stalls"].as_u64(),
+            ) && (2..=8).contains(&limit)
+                && (2..limit).contains(&after)
+            {
+                payload["candidate_patch"] =
+                    json!({"max_iterations":limit,"replan_after_stalls":after-1});
+            }
+        }
+        let action = self.put(
+            "improvement_actions",
+            json!({
+                "action_type": k,
+                "target_type": f["target_type"],
+                "target_id": f["target_id"],
+                "description": description,
+                "payload": payload
+            }),
+        )?;
         self.put("improvement_proposals",json!({
             "improvement_type": k,
             "title": format!("{k}: {}",s(&f["summary"])),
