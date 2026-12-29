@@ -376,7 +376,7 @@ impl Engine {
             "plan": plan,
             "execution": exec,
             "learned": {"notes":"MAPE cycle analyzed signals, planned actions, executed configured steps, and recorded resulting IDs."},
-            "status": "completed"
+            "status": exec["status"]
         })))?;
         if knowledge {
             self.put("knowledge_evolution_cycles",merge(select(&cycle,&refs),json!({"signal_ids": ids(&signals), "mape_cycle_id": cycle["id"], "status": cycle["status"]})))

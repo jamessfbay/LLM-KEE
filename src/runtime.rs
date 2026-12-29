@@ -33,7 +33,7 @@ fn summary(route: &str, v: &V) -> Result<(V, bool)> {
         "loops knowledge run" => (
             merge(
                 select(v, &["mape_cycle_id", "signal_ids", "proposal_ids"]),
-                json!({"knowledge_evolution_cycle_id":v["id"]}),
+                json!({"knowledge_evolution_cycle_id":v["id"], "execution_status": v["status"]}),
             ),
             v["status"] == "completed",
         ),
@@ -101,11 +101,22 @@ pub fn stream(e: &Engine, route: &str, args: &clap::ArgMatches, c: V) -> Result<
         "idempotency key bound to a different input hash or operation"
     );
     if matches!(s(&rec["status"]), "succeeded" | "insufficient") {
+        let mut status = s(&rec["status"]);
+        let mut refs = rec["output"].clone();
+        // Older knowledge receipts could report success despite a failed underlying MAPE step.
+        if route == "loops knowledge run" && status == "succeeded" {
+            let mape = e.get("mape_cycles", s(&refs["mape_cycle_id"]))?;
+            let execution = &mape["execution"]["status"];
+            if execution != "completed" {
+                status = "insufficient";
+            }
+            refs["execution_status"] = execution.clone();
+        }
         return emit(
             "step.completed",
-            s(&rec["status"]),
+            status,
             json!({"replayed":true}),
-            &rec["output"],
+            &refs,
             None,
         );
     }

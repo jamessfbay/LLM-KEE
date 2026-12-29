@@ -93,6 +93,69 @@ fn cli_stream_preserves_bindings_and_replays() -> Result<()> {
     Ok(())
 }
 #[test]
+fn insufficient_mape_cannot_be_replayed_as_successful_knowledge() -> Result<()> {
+    let d = tempfile::tempdir()?;
+    let e = llm_kee::Engine::open(d.path())?;
+    let mut action = e.get(
+        "action_definitions",
+        "detect_missing_or_conflicting_information",
+    )?;
+    action["enabled"] = json!(false);
+    e.put("action_definitions", action)?;
+    let ctx = d.path().join("command.json");
+    let mut c: V = serde_json::from_str(include_str!("fixtures/runtime_command_v1.json"))?;
+    c["idempotency_key"] = json!("knowledge-incomplete");
+    c["operation"] = json!("learning.knowledge_loop");
+    fs::write(&ctx, c.to_string())?;
+    let signals = d.path().join("signals.json");
+    fs::write(
+        &signals,
+        r#"[{"signal_type":"low_confidence_claim","summary":"Missing evidence"}]"#,
+    )?;
+    let run = || -> Result<V> {
+        let out = Command::new(env!("CARGO_BIN_EXE_llm-kee"))
+            .env_clear()
+            .env("LLM_KEE_WORKSPACE", d.path())
+            .args(["--event-stream", "--runtime-context"])
+            .arg(&ctx)
+            .args(["loops", "knowledge", "run"])
+            .arg(&signals)
+            .output()?;
+        assert!(out.status.success(), "{out:?}");
+        Ok(serde_json::from_str(
+            String::from_utf8(out.stdout)?.lines().last().unwrap(),
+        )?)
+    };
+    let first = run()?;
+    assert_eq!(first["status"], "insufficient");
+    assert_eq!(
+        first["references"]["execution_status"],
+        "completed_with_errors"
+    );
+    assert_eq!(
+        e.list("knowledge_evolution_cycles")?[0]["status"],
+        "completed_with_errors"
+    );
+    // Simulate a receipt from before nested execution state was propagated.
+    let path = fs::read_dir(d.path().join(".llm_kee/operations"))?
+        .filter_map(|entry| entry.ok().map(|entry| entry.path()))
+        .find(|path| path.extension().is_some_and(|ext| ext == "json"))
+        .unwrap();
+    let mut receipt: V = serde_json::from_slice(&fs::read(&path)?)?;
+    receipt["status"] = json!("succeeded");
+    receipt["output"]
+        .as_object_mut()
+        .unwrap()
+        .remove("execution_status");
+    fs::write(path, receipt.to_string())?;
+    let replay = run()?;
+    assert_eq!(replay["status"], "insufficient");
+    assert_eq!(replay["payload"]["replayed"], true);
+    assert_eq!(replay["references"], first["references"]);
+    assert_eq!(e.list("mape_cycles")?.len(), 1);
+    Ok(())
+}
+#[test]
 fn replay_observation_must_match_its_assignment() {
     let x = json!({
         "release_id": "r",
