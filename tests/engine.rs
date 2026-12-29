@@ -333,6 +333,16 @@ fn judge_unavailable_and_generation_required_fail_safely() -> Result<()> {
 fn repair_experiment_is_advisory_and_bounded() -> Result<()> {
     let dir = tempfile::tempdir()?;
     let e = Engine::open(dir.path())?;
+    let waste = e.failure(&json!({
+        "failure_type":"repair_stalled", "observation":"redundant_retry",
+        "policy":{"max_iterations":4,"replan_after_stalls":2}
+    }))?;
+    let proposal = e.improve(waste["id"].as_str().unwrap())?;
+    assert_eq!(proposal["status"], "pending_review");
+    assert_eq!(
+        proposal["actions"][0]["payload"]["candidate_patch"],
+        json!({"max_iterations":3,"replan_after_stalls":2})
+    );
     for (kind, after, eligible) in [
         ("repair_stalled", 2, true),
         ("repair_stalled", 1, false),

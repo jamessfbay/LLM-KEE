@@ -178,12 +178,26 @@ impl Engine {
                 policy["max_iterations"].as_u64(),
                 policy["replan_after_stalls"].as_u64(),
             ) && (2..=8).contains(&limit)
-                && (2..limit).contains(&after)
+                && (1..limit).contains(&after)
             {
-                payload["candidate_patch"] =
-                    json!({"max_iterations":limit,"replan_after_stalls":after-1});
+                // A cost experiment may remove one wasted attempt, never add budget.
+                if f["payload"]["observation"] == "redundant_retry" && after + 1 < limit {
+                    payload["candidate_patch"] =
+                        json!({"max_iterations":limit-1,"replan_after_stalls":after});
+                } else if after > 1 {
+                    payload["candidate_patch"] =
+                        json!({"max_iterations":limit,"replan_after_stalls":after-1});
+                }
             }
         }
+        let description = if payload["candidate_patch"]["max_iterations"].as_u64()
+            .zip(f["payload"]["policy"]["max_iterations"].as_u64())
+            .is_some_and(|(new, old)| new < old)
+        {
+            "Evaluate one fewer redundant retry without changing the validation gate."
+        } else {
+            description
+        };
         let action = self.put(
             "improvement_actions",
             json!({
