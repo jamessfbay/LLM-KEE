@@ -1,4 +1,63 @@
 use super::*;
+
+/// Select a closed diagnostic template. Never embed input, task answers or paths.
+pub(crate) fn distill(hint: &str) -> Result<V> {
+    ensure!(
+        !hint.trim().is_empty() && hint.len() <= 2048,
+        "invalid hint length"
+    );
+    let text = hint.to_lowercase();
+    let has = |tokens: &[&str]| tokens.iter().any(|t| text.contains(t));
+    let rules = [
+        (
+            has(&["mutex", "lock", "锁"]) && has(&["await", "异步等待"]),
+            "async-lock/v1",
+            "When async workers stall, inspect lock scope across await points. Preserve synchronization invariants and run contention tests.",
+        ),
+        (
+            has(&["filename", "file name", "文件名"])
+                && has(&["identifier", "symbol", "标识符", "符号"]),
+            "filename-symbol/v1",
+            "When locating a changed file, keep explicit filenames first. Use quoted identifiers to propose additional filenames within the same search budget. Check each path in the repository.",
+        ),
+        (
+            has(&["schema", "contract", "契约"]) && has(&["output", "response", "输出", "响应"]),
+            "output-contract/v1",
+            "When a response fails validation, compare output field names, types and required fields against the pinned contract. Do not weaken the verifier.",
+        ),
+    ];
+    let mut hits = rules.iter().filter(|r| r.0);
+    if let (Some((_, id, rule)), None) = (hits.next(), hits.next()) {
+        Ok(
+            json!({"schema":"kee.hint/v1","status":"candidate","template":id,
+            "heuristic":rule,"production_authorized":false}),
+        )
+    } else {
+        Ok(
+            json!({"schema":"kee.hint/v1","status":"hold","reason":"ambiguous_or_unknown",
+            "production_authorized":false}),
+        )
+    }
+}
+
+#[test]
+fn hint_is_never_copied_or_authorized() {
+    let r = distill("Check the lock across await in private-file").unwrap();
+    assert_eq!(r["template"], "async-lock/v1");
+    assert_eq!(r["production_authorized"], false);
+    assert!(!r.to_string().contains("private-file"));
+    for hint in ["unknown", "lock await and output schema"] {
+        assert_eq!(distill(hint).unwrap()["status"], "hold");
+    }
+    assert_eq!(
+        distill("文件名和标识符").unwrap()["template"],
+        "filename-symbol/v1"
+    );
+    assert_eq!(
+        distill("check response schema").unwrap()["template"],
+        "output-contract/v1"
+    );
+}
 fn safe(x: &str) -> String {
     x.chars()
         .take(120)

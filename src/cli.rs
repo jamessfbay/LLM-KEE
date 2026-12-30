@@ -68,14 +68,18 @@ pub fn command() -> Command {
                 ["knowledge", "skill", "agent"].map(|k| group(k).subcommand(file("run"))),
             ),
         )
-        .subcommand(group("memory").subcommands([
-            Command::new("list"),
-            single("search", "query"),
-            single("read", "scope").arg(Arg::new("subject")),
-            file("draft"),
-            single("apply", "id").arg(flag("approve").required(true)),
-            single("reject", "id"),
-        ]))
+        .subcommand(
+            group("memory").subcommands([
+                Command::new("list"),
+                single("search", "query"),
+                single("read", "scope").arg(Arg::new("subject")),
+                file("draft"),
+                file("distill")
+                    .about("Propose an unverified diagnostic template without storing the hint"),
+                single("apply", "id").arg(flag("approve").required(true)),
+                single("reject", "id"),
+            ]),
+        )
         .subcommand(
             group("dream").subcommands([
                 file("run"),
@@ -99,7 +103,6 @@ pub fn command() -> Command {
 }
 pub fn run() -> Result<()> {
     let args = command().get_matches();
-    let e = Engine::new(settings()?)?;
     let mut leaf = &args;
     let mut route = vec![];
     while let Some((k, v)) = leaf.subcommand() {
@@ -107,6 +110,21 @@ pub fn run() -> Result<()> {
         leaf = v
     }
     let route = route.join(" ");
+    if route == "memory distill" {
+        ensure!(
+            !args.get_flag("event-stream"),
+            "distill is an offline operation"
+        );
+        let input = read(leaf.get_one::<String>("json").unwrap())?;
+        let result = memory::distill(s(&input["hint"]))?;
+        writeln!(
+            std::io::stdout(),
+            "{}",
+            serde_json::to_string_pretty(&result)?
+        )?;
+        return Ok(());
+    }
+    let e = Engine::new(settings()?)?;
     if args.get_flag("event-stream") {
         let mut c = model(
             "RuntimeCommand",
