@@ -82,6 +82,24 @@ ActorLearningHandoff
   curriculum run. Replay observations must retain the state-engine fixture
   digest and artifact binding before they can enter Shadow or Canary metrics.
 
+## FinQA Probe Proposals (Development Only)
+
+Run `python3 -I tools/dev_probe_proposal.py` with Python 3.11+ (stdlib only).
+Send one JSON object on stdin with `history` and `state`. Each history row has
+`scope`, three binary integer scores in `arms`, and binary `hits` for every
+action. Scopes: `available_total`, `none`, `single`, `pair`, `dense_context`,
+`dense`. Actions: `adaptive`, `keep`, `lead`, `total`, `lexical`, `adjacent`.
+State supplies the full `active` scope-to-action map, `denied` policy SHA-256
+hashes and optional `blocked_actions` pairs `[scope, action]`.
+
+Stdout is one JSON object: `trial` is the NOX shadow proposal or `null`;
+`alternatives` lists each unselected change in observed scopes with
+`scope, action, cases, fixed, lost, reasons`. Relative to current active hits,
+eligible changes need 20+ cases, 2+ fixes, no losses and neither veto.
+The greatest `(fixed, cases, scope, action)` wins; other eligible changes get
+`lower_rank`. Invalid requests exit nonzero with diagnostics on stderr.
+NOX retains state, pending trials, evaluation and activation authority.
+
 ## System Flow
 
 ```mermaid
