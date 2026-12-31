@@ -82,6 +82,36 @@ ActorLearningHandoff
   curriculum run. Replay observations must retain the state-engine fixture
   digest and artifact binding before they can enter Shadow or Canary metrics.
 
+### Paired practice wire contract (Rust workers)
+
+Deploy the NOX state engine and practice runner together with the evaluator.
+The v3.5 historical replay request to `/v1/practice` adds `parent_snapshot`,
+the active ImmutableMemorySnapshot whose canonical digest must match the
+plan's `memory_snapshot_hash`. The worker budgets one combined verification
+and counterexample task, four calls and 100,000 micro-USD total. Both arms
+assess the same sealed claims against one fetch of the same fixtures, with
+the frozen memory alone or augmented by the candidate claims. This measures
+sandbox claim verification, not live task performance or release readiness.
+
+The runner returns `paired_evidence: {fixture_hash, parent, candidate}`.
+The fixture hash covers canonical `{refs, sha256}` arrays in fetch order.
+Both arms are separately attested, reconstructed, non-promotable
+ActorLearningHandoffs with distinct IDs, source runs, reports and outcomes.
+In addition to the existing curriculum/task binding, their signed
+`action_refs` contain respectively:
+
+- `nox:practice-arm-v1:parent:<plan_hash>:<fixture_hash>`
+- `nox:practice-arm-v1:candidate:<plan_hash>:<fixture_hash>:<parent_handoff_hash>`
+
+KEE submits parent then candidate to `practice-handoffs`, then one candidate
+`practice-runs` record. NOX resolves the signed parent and returns
+`paired_evidence` beside the unchanged `data` on `practice.completed` events.
+NOX recomputes the ordered case digest and rates before accepting comparisons.
+Only fail-to-pass supports improvement; pass-to-fail is negative transfer.
+Legacy single-arm records remain readable but cannot establish a comparison.
+The nonempty v3.5 bootstrap placeholder has zero successes and support, is
+only for requesting practice, and must not be interpreted as a measured pair.
+
 ## FinQA Probe Proposals (Development Only)
 
 Run `python3 -I tools/dev_probe_proposal.py` with Python 3.11+ (stdlib only).

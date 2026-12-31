@@ -58,6 +58,110 @@ fn decode(r: Response) -> Result<V> {
     ensure!(result.is_object(), "expected NOX response object");
     Ok(result)
 }
+
+// NOX verifies runner attestations. Keep the two sealed handoffs outside the
+// v3.5 PracticeRun so existing run hashes and legacy event readers still work.
+fn paired_case(plan: &V, start: &V, run: &V, pair: &V) -> Result<V> {
+    let parent = &pair["parent"];
+    let candidate = &pair["candidate"];
+    let fixture = s(&pair["fixture_hash"]);
+    ensure!(
+        fixture.len() == 64 && fixture.bytes().all(|b| b.is_ascii_hexdigit()),
+        "missing or invalid paired fixture hash"
+    );
+    for (arm, h) in [("parent", parent), ("candidate", candidate)] {
+        let record = ex::complete(start, h)?;
+        ensure!(
+            h["handoff_mode"] == "reconstructed" && h["promotion_eligible"] == false,
+            "promotable practice rejected"
+        );
+        let mut tag = format!(
+            "nox:practice-arm-v1:{arm}:{}:{fixture}",
+            s(&plan["plan_hash"])
+        );
+        if arm == "candidate" {
+            ensure!(
+                record == *run,
+                "candidate does not match completed practice"
+            );
+            tag.push(':');
+            tag.push_str(s(&parent["handoff_hash"]));
+        }
+        let refs = a(&h["action_refs"]);
+        ensure!(
+            refs.iter()
+                .filter(|r| s(r).starts_with("nox:practice:"))
+                .count()
+                == 1
+                && refs
+                    .iter()
+                    .filter(|r| s(r).starts_with("nox:practice-arm-"))
+                    .count()
+                    == 1
+                && refs.contains(&json!(tag)),
+            "unbound or ambiguous practice arm"
+        );
+    }
+    for key in [
+        "id",
+        "source_run_id",
+        "verifier_report_hash",
+        "outcome_hash",
+    ] {
+        ensure!(
+            parent[key] != candidate[key],
+            "reused practice evidence: {key}"
+        );
+    }
+    let baseline = parent["verdict"] == "pass";
+    let passed = candidate["verdict"] == "pass";
+    Ok(merge(
+        select(run, &["tenant_id", "domain"]),
+        json!({
+            "id": format!("paired_{}", ex::digest(&json!([run["run_hash"], candidate["handoff_hash"]]))),
+            "supports_candidate": passed && !baseline,
+            "is_counterexample": !passed,
+            "parent_succeeded": baseline,
+            "candidate_succeeded": passed,
+            "negative_transfer": baseline && !passed
+        }),
+    ))
+}
+
+fn practice_dataset(plan: &V, completed: &[V], events: &[V]) -> Result<Option<V>> {
+    ex::validate_batch(plan, completed)?;
+    let mut cases = vec![];
+    for start in ex::begin(plan)? {
+        let run = completed
+            .iter()
+            .find(|r| r["practice_task_id"] == start["practice_task_id"])
+            .context("missing practice task")?;
+        let event = events
+            .iter()
+            .rev()
+            .find(|e| e["event_type"] == "practice.completed" && e["subject_id"] == run["id"])
+            .context("missing practice event")?;
+        let Some(pair) = event.get("paired_evidence").filter(|v| !v.is_null()) else {
+            return Ok(None);
+        };
+        cases.push(paired_case(plan, &start, run, pair)?);
+    }
+    Ok(Some(ex::dataset(&cases)?))
+}
+
+fn bootstrap_dataset(r: &V) -> Result<V> {
+    // v3.5 requires a nonempty dataset even to request a curriculum.
+    ex::dataset(&[merge(
+        select(r, &["tenant_id", "domain"]),
+        json!({
+            "id": format!("bootstrap_unmeasured_{}", s(&r["id"])),
+            "supports_candidate": false,
+            "parent_succeeded": false,
+            "candidate_succeeded": false
+        }),
+    )])
+}
+
 impl Worker {
     pub fn from_env(evaluator: bool) -> Result<Self> {
         let tenant =
@@ -287,18 +391,32 @@ impl Worker {
         let Some(svc) = &self.practice else {
             return Ok(0);
         };
+        let (snapshot, _) = self.active()?;
+        if snapshot["snapshot_hash"] != p["memory_snapshot_hash"] {
+            return Ok(0);
+        }
         let mut changed = 0;
         for (t, run) in a(&p["practice_tasks"]).iter().zip(ex::begin(p)?) {
             if completed.iter().any(|v| v["practice_task_id"] == t["id"]) {
                 continue;
             }
-            let Some(data)=self.external(svc,"practice","kee:sandbox-practice-runner-v1",json!({"protocol_version": "3.5", "mode": "historical_replay_or_sandbox", "plan": p, "task": t}))?else{continue};
-            let h = &data["handoff"];
-            ensure!(
-                h["handoff_mode"] == "reconstructed" && h["promotion_eligible"] == false,
-                "promotable practice rejected"
-            );
+            let Some(data) = self.external(
+                svc,
+                "practice",
+                "kee:sandbox-practice-runner-v1",
+                json!({"protocol_version": "3.5", "mode": "historical_replay_or_sandbox",
+                    "plan": p, "task": t, "parent_snapshot":snapshot}),
+            )?
+            else {
+                continue;
+            };
+            let Some(pair) = data.get("paired_evidence") else {
+                continue;
+            };
+            let h = &pair["candidate"];
             let record = ex::complete(&run, h)?;
+            paired_case(p, &run, &record, pair)?;
+            self.post("practice-handoffs", &pair["parent"])?;
             self.post("practice-handoffs", h)?;
             self.post("practice-runs", &record)?;
             changed += 1
@@ -354,9 +472,12 @@ impl Worker {
                 .filter(|h| cs.iter().any(|c| c["handoff_id"] == h["id"]))
                 .cloned()
                 .collect();
-            let h = hs.first().context("missing actor handoff")?;
-            let plan = plans.iter().find(|p| {
+            let plan = plans.iter().rev().find(|p| {
                 p["revision_id"] == r["id"]
+                    && p["budget"]["max_reasoning_calls"]
+                        .as_u64()
+                        .unwrap_or_default()
+                        >= 4 * a(&p["practice_tasks"]).len() as u64
                     && p["memory_snapshot_hash"] == r["parent_memory_hash"]
                     && p["candidate_ids"] == r["candidate_ids"]
             });
@@ -365,38 +486,17 @@ impl Worker {
                 .filter(|v| plan.is_some_and(|p| v["curriculum_id"] == p["id"]))
                 .cloned()
                 .collect();
-            let data = if let Some(p) = plan
-                && completed.len() == a(&p["practice_tasks"]).len()
-            {
-                ex::validate_batch(p, &completed)?;
-                let cases: Vec<_> = completed
-                    .iter()
-                    .map(|v| {
-                        let pass = v["verdict"] == "pass";
-                        merge(
-                            select(v, &["id", "tenant_id", "domain"]),
-                            json!({
-                                "supports_candidate": pass,
-                                "is_counterexample": !pass,
-                                "parent_succeeded": true,
-                                "candidate_succeeded": pass,
-                                "negative_transfer": !pass
-                            }),
-                        )
-                    })
-                    .collect();
-                ex::dataset(&cases)?
+            let data = if let Some(p) = plan {
+                if completed.len() < a(&p["practice_tasks"]).len() {
+                    changed += self.practice(p, &completed)?;
+                    continue;
+                }
+                let Some(data) = practice_dataset(p, &completed, &events)? else {
+                    continue;
+                };
+                data
             } else {
-                let pass = h["verdict"] == "pass";
-                ex::dataset(&[merge(
-                    select(r, &["tenant_id", "domain"]),
-                    json!({
-                        "id": format!("bootstrap_{}",s(&r["id"])),
-                        "supports_candidate": false,
-                        "parent_succeeded": pass,
-                        "candidate_succeeded": pass
-                    }),
-                )])?
+                bootstrap_dataset(r)?
             };
             let eval = ex::evaluate(r, &cs, &data, &hs)?;
             if !evals
@@ -406,7 +506,7 @@ impl Worker {
                 self.post("experience-evaluations", &eval)?;
                 changed += 1
             }
-            if eval["decision"] == "needs_experiment" {
+            if eval["decision"] == "needs_experiment" && plan.is_none() {
                 let fixtures: Vec<_> = cs
                     .iter()
                     .flat_map(|c| a(&c["evidence_refs"]))
@@ -419,13 +519,16 @@ impl Worker {
                     &format!("Validate bounded experience revision {}", s(&r["id"])),
                     s(&r["parent_memory_hash"]),
                     &fixtures,
-                    None,
+                    Some(json!({
+                        "max_practice_tasks": 1, "max_reasoning_calls": 4,
+                        "max_cost_microusd": 100000, "max_wall_time_ms": 900000
+                    })),
                 )?;
                 if !plans.iter().any(|old| old["plan_hash"] == p["plan_hash"]) {
                     self.post("curriculum-plans", &p)?;
                     changed += 1
                 }
-                changed += self.practice(&p, &completed)?;
+                changed += self.practice(&p, &[])?;
             } else if eval["decision"] == "accepted" {
                 let (base, parent) = self.active()?;
                 if base["snapshot_hash"] != r["parent_memory_hash"] {
@@ -462,6 +565,145 @@ impl Worker {
         } else {
             self.learn()
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn fixture() -> V {
+        serde_json::from_str(include_str!("../tests/fixtures/experience.json")).unwrap()
+    }
+
+    fn reseal(h: &mut V) {
+        h.as_object_mut().unwrap().remove("handoff_hash");
+        h["handoff_hash"] = json!(ex::digest(h));
+    }
+
+    fn pair(f: &V, i: usize, baseline: &str, verdict: &str) -> V {
+        let fixture = "a".repeat(64);
+        let suffix = format!("{}:{fixture}", s(&f["plan"]["plan_hash"]));
+        let mut candidate = f["practice"][i].clone();
+        let mut parent = candidate.clone();
+        parent["id"] = json!(format!("parent-{i}"));
+        parent["source_run_id"] = json!(format!("baseline-{i}"));
+        parent["verifier_report_hash"] = json!("1".repeat(64));
+        parent["outcome_hash"] = json!("2".repeat(64));
+        parent["verdict"] = json!(baseline);
+        parent["action_refs"][0] = json!(format!("nox:practice-arm-v1:parent:{suffix}"));
+        reseal(&mut parent);
+        candidate["verdict"] = json!(verdict);
+        candidate["action_refs"][0] = json!(format!(
+            "nox:practice-arm-v1:candidate:{suffix}:{}",
+            s(&parent["handoff_hash"])
+        ));
+        reseal(&mut candidate);
+        json!({"fixture_hash":fixture, "parent":parent, "candidate":candidate})
+    }
+
+    #[test]
+    fn compares_only_verified_outcomes() -> Result<()> {
+        let f = fixture();
+        let start = &f["runs"][0];
+        for (parent, candidate, decision) in [
+            ("fail", "pass", "accepted"),
+            ("pass", "pass", "needs_experiment"),
+            ("fail", "fail", "needs_experiment"),
+            ("pass", "fail", "rejected"),
+        ] {
+            let evidence = pair(&f, 0, parent, candidate);
+            let run = ex::complete(start, &evidence["candidate"])?;
+            let case = paired_case(&f["plan"], start, &run, &evidence)?;
+            assert_eq!(case["parent_succeeded"], parent == "pass");
+            assert_eq!(case["candidate_succeeded"], candidate == "pass");
+            assert_eq!(case["negative_transfer"], decision == "rejected");
+            let eval = ex::evaluate(
+                &f["batch"]["revisions"][0],
+                a(&f["batch"]["candidates"]),
+                &ex::dataset(&[case])?,
+                std::slice::from_ref(&f["handoff"]),
+            )?;
+            assert_eq!(eval["decision"], decision);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn rejects_unbound_or_reused_arms() -> Result<()> {
+        let f = fixture();
+        let start = &f["runs"][0];
+        let evidence = pair(&f, 0, "fail", "pass");
+        let run = ex::complete(start, &evidence["candidate"])?;
+        for (key, value) in [
+            ("domain", json!("other")),
+            ("tenant_id", json!("other")),
+            ("parent_memory_hash", json!("9".repeat(64))),
+            (
+                "action_refs",
+                pair(&f, 1, "fail", "pass")["parent"]["action_refs"].clone(),
+            ),
+            (
+                "source_run_id",
+                evidence["candidate"]["source_run_id"].clone(),
+            ),
+        ] {
+            let mut bad = evidence.clone();
+            bad["parent"][key] = value;
+            reseal(&mut bad["parent"]);
+            assert!(paired_case(&f["plan"], start, &run, &bad).is_err());
+        }
+        for key in ["parent", "candidate", "fixture_hash"] {
+            let mut bad = evidence.clone();
+            bad[key] = V::Null;
+            assert!(paired_case(&f["plan"], start, &run, &bad).is_err());
+        }
+        let other = pair(&f, 0, "fail", "fail");
+        assert!(paired_case(&f["plan"], start, &run, &other).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn legacy_event_blocks_entire_comparison() -> Result<()> {
+        let f = fixture();
+        let mut runs = vec![];
+        let mut events = vec![];
+        for (i, start) in a(&f["runs"]).iter().enumerate() {
+            let evidence = pair(&f, i, "fail", "pass");
+            let run = ex::complete(start, &evidence["candidate"])?;
+            events.push(json!({
+                "event_type":"practice.completed","subject_id":run["id"],
+                "data":run,"paired_evidence":evidence
+            }));
+            runs.push(run);
+        }
+        assert!(practice_dataset(&f["plan"], &runs, &events)?.is_some());
+        events
+            .last_mut()
+            .unwrap()
+            .as_object_mut()
+            .unwrap()
+            .remove("paired_evidence");
+        assert!(practice_dataset(&f["plan"], &runs, &events)?.is_none());
+        Ok(())
+    }
+
+    #[test]
+    fn bootstrap_cannot_claim_success_or_release() -> Result<()> {
+        let f = fixture();
+        let r = &f["batch"]["revisions"][0];
+        let eval = ex::evaluate(
+            r,
+            a(&f["batch"]["candidates"]),
+            &bootstrap_dataset(r)?,
+            std::slice::from_ref(&f["handoff"]),
+        )?;
+        assert_eq!(eval["decision"], "needs_experiment");
+        assert_eq!(eval["automatic_release_eligible"], false);
+        assert_eq!(eval["direct_support_count"], 0);
+        assert_eq!(eval["candidate_task_success_rate"], 0.0);
+        assert_eq!(eval["parent_task_success_rate"], 0.0);
+        Ok(())
     }
 }
 pub fn verify_observation(item: &V, obs: &V) -> Result<()> {

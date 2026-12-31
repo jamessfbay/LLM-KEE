@@ -99,17 +99,26 @@ pub fn curriculum(
         }))
     };
     if !fragments.is_empty() {
+        let combined = !deep
+            && budget
+                .as_ref()
+                .is_some_and(|b| b["max_practice_tasks"] == 1);
+        let mut criteria = vec![
+            "every sealed candidate claim is evaluated against independent evidence",
+            "counterexamples and invalidation boundaries are reported",
+        ];
+        if combined {
+            criteria
+                .push("each unresolved concern is supported or falsified by independent evidence");
+        }
         add(
             "Verify or falsify every frozen candidate experience against immutable fixtures."
                 .into(),
-            vec![
-                "every sealed candidate claim is evaluated against independent evidence",
-                "counterexamples and invalidation boundaries are reported",
-            ],
-            &fragments,
+            criteria,
+            if combined { &hypotheses } else { &fragments },
             false,
         );
-        if !deep && hypotheses.len() > fragments.len() {
+        if !deep && !combined && hypotheses.len() > fragments.len() {
             add(
                 "Search specifically for counterexamples and declared failure boundaries.".into(),
                 vec!["each unresolved concern is supported or falsified by independent evidence"],
