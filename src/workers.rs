@@ -568,6 +568,81 @@ impl Worker {
     }
 }
 
+pub fn verify_observation(item: &V, obs: &V) -> Result<()> {
+    for k in ["release_id", "run_id", "phase", "arm"] {
+        ensure!(
+            yes(&item[k]) && item[k] == obs[k],
+            "assignment mismatch {k}"
+        )
+    }
+    let prefix = if item["arm"] == "shadow_candidate" {
+        "shadow"
+    } else {
+        "formal"
+    };
+    for k in ["artifact_id", "artifact_hash"] {
+        ensure!(
+            yes(&obs[k]) && obs[k] == item[format!("{prefix}_{k}")],
+            "frozen artifact mismatch"
+        )
+    }
+    ensure!(
+        yes(&obs["replay_fixture_hash"])
+            && obs["replay_fixture_hash"] == item["replay_fixture"]["fixture_hash"],
+        "replay fixture mismatch"
+    );
+    Ok(())
+}
+pub fn run(evaluator: bool) -> Result<()> {
+    let args = clap::Command::new(if evaluator {
+        "llm-kee-evolution-worker"
+    } else {
+        "llm-kee-worker"
+    })
+    .arg(
+        clap::Arg::new("once")
+            .long("once")
+            .action(clap::ArgAction::SetTrue),
+    )
+    .get_matches();
+    let worker = Worker::from_env(evaluator)?;
+    let (endpoint, event, metric) = if evaluator {
+        ("kee-evaluator-heartbeat", "kee.evolution_cycle", "changed")
+    } else {
+        ("kee-learner-heartbeat", "kee.experience_cycle", "completed")
+    };
+    loop {
+        let result = worker.run_once().and_then(|count| {
+            worker.post(
+                endpoint,
+                &json!({"status": "healthy", "detail": {(metric):count}}),
+            )?;
+            Ok(count)
+        });
+        match result {
+            Ok(count) => println!("{}", json!({"event": event, (metric): count})),
+            Err(err) => {
+                let message = err.to_string().chars().take(2048).collect::<String>();
+                let _ = worker.post(
+                    endpoint,
+                    &json!({"status": "degraded", "detail": {"error":message}}),
+                );
+                eprintln!(
+                    "{}",
+                    json!({"event": format!("{event}_failed"), "error": message})
+                );
+                if args.get_flag("once") {
+                    return Err(err);
+                }
+            }
+        }
+        if args.get_flag("once") {
+            return Ok(());
+        }
+        std::thread::sleep(Duration::from_secs(worker.interval))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -704,79 +779,5 @@ mod tests {
         assert_eq!(eval["candidate_task_success_rate"], 0.0);
         assert_eq!(eval["parent_task_success_rate"], 0.0);
         Ok(())
-    }
-}
-pub fn verify_observation(item: &V, obs: &V) -> Result<()> {
-    for k in ["release_id", "run_id", "phase", "arm"] {
-        ensure!(
-            yes(&item[k]) && item[k] == obs[k],
-            "assignment mismatch {k}"
-        )
-    }
-    let prefix = if item["arm"] == "shadow_candidate" {
-        "shadow"
-    } else {
-        "formal"
-    };
-    for k in ["artifact_id", "artifact_hash"] {
-        ensure!(
-            yes(&obs[k]) && obs[k] == item[format!("{prefix}_{k}")],
-            "frozen artifact mismatch"
-        )
-    }
-    ensure!(
-        yes(&obs["replay_fixture_hash"])
-            && obs["replay_fixture_hash"] == item["replay_fixture"]["fixture_hash"],
-        "replay fixture mismatch"
-    );
-    Ok(())
-}
-pub fn run(evaluator: bool) -> Result<()> {
-    let args = clap::Command::new(if evaluator {
-        "llm-kee-evolution-worker"
-    } else {
-        "llm-kee-worker"
-    })
-    .arg(
-        clap::Arg::new("once")
-            .long("once")
-            .action(clap::ArgAction::SetTrue),
-    )
-    .get_matches();
-    let worker = Worker::from_env(evaluator)?;
-    let (endpoint, event, metric) = if evaluator {
-        ("kee-evaluator-heartbeat", "kee.evolution_cycle", "changed")
-    } else {
-        ("kee-learner-heartbeat", "kee.experience_cycle", "completed")
-    };
-    loop {
-        let result = worker.run_once().and_then(|count| {
-            worker.post(
-                endpoint,
-                &json!({"status": "healthy", "detail": {(metric):count}}),
-            )?;
-            Ok(count)
-        });
-        match result {
-            Ok(count) => println!("{}", json!({"event": event, (metric): count})),
-            Err(err) => {
-                let message = err.to_string().chars().take(2048).collect::<String>();
-                let _ = worker.post(
-                    endpoint,
-                    &json!({"status": "degraded", "detail": {"error":message}}),
-                );
-                eprintln!(
-                    "{}",
-                    json!({"event": format!("{event}_failed"), "error": message})
-                );
-                if args.get_flag("once") {
-                    return Err(err);
-                }
-            }
-        }
-        if args.get_flag("once") {
-            return Ok(());
-        }
-        std::thread::sleep(Duration::from_secs(worker.interval))
     }
 }

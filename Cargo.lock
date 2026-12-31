@@ -968,6 +968,7 @@ dependencies = [
  "regex",
  "reqwest",
  "ryu-js",
+ "serde",
  "serde_json",
  "sha2",
  "subtle",

@@ -21,6 +21,7 @@ jsonschema = {version = "0.53", default-features = false}
 regex = "1"
 reqwest = {version = "0.12", default-features = false, features = ["blocking","json","rustls-tls"]}
 ryu-js = "1"
+serde = { version = "1", features = ["derive"] }
 serde_json = {version = "1", features = ["float_roundtrip"]}
 sha2 = "0.10"
 subtle = "2"

@@ -190,7 +190,8 @@ impl Engine {
                 }
             }
         }
-        let description = if payload["candidate_patch"]["max_iterations"].as_u64()
+        let description = if payload["candidate_patch"]["max_iterations"]
+            .as_u64()
             .zip(f["payload"]["policy"]["max_iterations"].as_u64())
             .is_some_and(|(new, old)| new < old)
         {

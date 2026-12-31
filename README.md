@@ -237,13 +237,13 @@ cargo run --locked --example feedback
 The [feedback example](examples/feedback.rs) creates a temporary workspace
 and reports `need_more_evidence` because the example has no connected graph.
 For a local installation on your PATH, use `cargo install --path . --locked`.
-If you also have the Python CLI installed, use the explicit Rust binary path
-to avoid ambiguity.
+Remove any old Python CLI from PATH before switching writers.
 
 | Executable | Purpose |
 | --- | --- |
 | `llm-kee` | Local commands and NOX v1 NDJSON events |
 | `llm-kee-rpc` | Authenticated NOX v3.5 planner and learner on loopback |
+| `kee-search` | Stateless JSON worker for offline rule learning and schedule optimization |
 | `llm-kee-worker` | Convert verified handoffs into atomic learning batches |
 | `llm-kee-evolution-worker` | Evaluate revisions, arrange practice and freeze candidates |
 
@@ -264,10 +264,21 @@ table mappings](config/records.json) and the [default registry](config/registry.
 It reads existing JSON records, Markdown files and operation receipts in place.
 Malformed JSON is reported so it can be repaired before a write.
 
-The original Python 0.2 source and tests remain available for compatibility
-checks. The Rust binaries and Cargo tests run independently of that package.
-Existing Python imports still select the older implementation. Update process
-launchers to use the binaries above when switching a deployment.
+The Python 0.2 package and its entry points have been retired. Use the
+Rust CLI or RPC API. For historical replay, check out the original pinned
+revision in a separate workspace.
+
+### Offline learning
+
+Build with `cargo build --locked --release --bin kee-search` in this checkout.
+NOX uses `tools/search_lesson.py` for JSON transport. CTOLoopRust pins
+the same Rust source in `engines/kee-search` and builds it independently.
+Run `bash scripts/check-kee.sh --replay` from CTOLoopRust to check source
+parity and the offline reports. Both adapters reject stale or missing
+binaries. The native worker
+implements proposal, failure vetoes, six-rule search and three-fold optimizer
+selection. Queries contain only context. No operation authorizes production.
+The remaining standalone Python experiments and their tests run separately.
 
 ### Verification
 
