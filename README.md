@@ -280,6 +280,65 @@ implements proposal, failure vetoes, six-rule search and three-fold optimizer
 selection. Queries contain only context. No operation authorizes production.
 The remaining standalone Python experiments and their tests run separately.
 
+### Local selection for CTOLoopRust
+
+In the LLM + RSI + HL workflow, the Rust selectors run deterministic HL
+directly. Each reads one JSON request from stdin and writes one JSON reply
+to stdout. Invalid requests exit nonzero without a selection. Ties and
+stalls never trigger a model call or a second scoring round.
+
+```sh
+cargo build --locked --offline --bin kee-route --bin kee-screen --bin kee-duel
+./target/debug/kee-route <<'JSON'
+{
+  "policy": "expand",
+  "early": [
+    [[0,0],[2,3],[3,2],[0,1],[1,0]],
+    [[0,0],[2,3],[3,2],[4,4],[1,0]],
+    [[9,9],[1,2],[2,1],[3,3],[0,0]],
+    [[0,0],[0,0],[0,0],[0,0],[0,0]],
+    [[0,0],[0,1],[0,2],[0,3],[1,1]],
+    [[0,0],[2,3],[3,2],[0,1],[1,0]]
+  ],
+  "parent": [0,0,0,1,0,2]
+}
+JSON
+```
+
+The reply is `{"chosen":[[1,2],[3],[3],[0,2],[4],[1]],"demand":[]}`.
+A frame contains `early` and `parent` as above. Each of six stages has five
+pairs of signed integer gains and a zero-based parent index. For each
+metric, count how many of the five gains are strictly smaller. Add the two
+counts and rank challengers by descending sum, breaking ties by lower
+index. The parent contributes to the counts and is excluded from the picks.
+
+| Worker | Request | Result |
+| --- | --- | --- |
+| `kee-route` (16 KiB) | Frame fields plus optional `policy` | Six lists in `chosen` and always `"demand":[]` |
+| `kee-screen` (64 KiB) | `mode`, `k` (1 or 2), `current` frame and `history` | Top `k` per stage in `chosen`, 12 `weights` and the `observed` challenger count |
+| `kee-duel` (32 KiB) | `learn`, `gate`, `history` and optional `current` context | `memory`, `proposal` and settled `decisions` |
+
+- Route policy `fixed` (default) takes one challenger. `expand` adds the
+  second only on a top tie. Only `local_tie` requires and accepts `ridge`,
+  a list of six non-parent indices. It takes the supplied index if it
+  shares the top rank and otherwise keeps the fixed winner. Omit
+  `readouts` or send `[]` for compatibility. A null value also means absent.
+- Screen mode `fixed` requires `"history":[]` and returns zero weights and
+  count. Mode `ridge` fits locally from two or four `{"frame":…, "late":…}`
+  records. Each `late` has the shape of `early` with `null` for unobserved
+  challengers. Every parent and at least one challenger across the history
+  must be observed. For `local_tie`, pass the first index of each Ridge
+  result as `ridge`.
+- Duel contexts contain only `parent` and six `seeds`. With `learn` enabled,
+  settled votes and pair credit determine the challenger. Both current
+  and historical contexts reject `support`.
+
+The selectors reject unknown fields, including `qwen`, and reject
+`ask_tie`, `cascade`, `fallback`, `qwen` and `blend` as policies or modes.
+Nonempty route readouts are invalid. The standalone `kee-coupled`,
+`kee-pooled` and `kee-preference` research programs remain for historical
+reference outside this workflow.
+
 ### Verification
 
 ```sh

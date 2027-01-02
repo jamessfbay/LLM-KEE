@@ -17,10 +17,6 @@ type Net = [i128; 2];
 struct Context {
     parent: Program,
     seeds: [Program; 6],
-    // Optional ordinal support from the current Qwen readout. Original seed
-    // indices and the protected three comparison slots never move.
-    #[serde(default)]
-    support: Option<[u8; 6]>,
 }
 
 #[derive(Deserialize)]
@@ -79,15 +75,6 @@ fn propose(ctx: &Context, mem: &Memory, learn: bool) -> Result<Proposal> {
         );
         ensure!(used.insert(key(*p)), "duplicate");
     }
-    let bias = ctx.support.unwrap_or_default();
-    if ctx.support.is_some() {
-        let mut sorted = bias;
-        sorted.sort();
-        ensure!(
-            sorted == [0, 1, 2, 3, 4, 5] && learn,
-            "invalid model support"
-        );
-    }
     let base = key(ctx.parent);
     let mut pool = vec![];
     for i in 0..6 {
@@ -110,7 +97,7 @@ fn propose(ctx: &Context, mem: &Memory, learn: bool) -> Result<Proposal> {
             }
             if !conflicts && !used.contains(&merged) {
                 let score = if learn {
-                    mem.votes[i] + mem.votes[j] + mem.synergy[i][j] + i32::from(bias[i] + bias[j])
+                    mem.votes[i] + mem.votes[j] + mem.synergy[i][j]
                 } else {
                     0
                 };
@@ -257,17 +244,25 @@ mod tests {
         assert!(settle(&mut m, &r, true, Gate::Lazy).is_err());
     }
     #[test]
-    fn model_only_changes_the_challenger() {
-        let mut r = sample();
-        let a = settle(&mut Memory::default(), &r, true, Gate::Pareto).unwrap();
-        r.context.support = Some([0, 1, 2, 3, 4, 5]);
-        let b = settle(&mut Memory::default(), &r, true, Gate::Pareto).unwrap();
-        assert_eq!(b.pair, [4, 5]);
-        assert_ne!(a.pair, b.pair);
-        assert_eq!(a.incumbent, b.incumbent);
-        r.context.support = Some([1; 6]);
-        assert!(propose(&r.context, &Memory::default(), true).is_err());
+    fn reject_external_support_in_current_and_historical_contexts() {
+        let r = sample();
+        let mut context = serde_json::json!({"parent":r.context.parent, "seeds":r.context.seeds});
+        let mut request = serde_json::json!({
+            "learn":true, "gate":"pareto", "history":[], "current":context
+        });
+        let result = run(serde_json::from_value(request.clone()).unwrap()).unwrap();
+        assert_eq!(result["proposal"]["pair"], serde_json::json!([0, 1]));
+        context["support"] = serde_json::json!([0, 1, 2, 3, 4, 5]);
+        request["current"] = context.clone();
+        assert!(serde_json::from_value::<Request>(request).is_err());
+        let history = serde_json::json!({
+            "learn":true, "gate":"pareto", "history":[{
+                "context":context, "first":r.first, "second":r.second, "challenge":r.challenge
+            }]
+        });
+        assert!(serde_json::from_value::<Request>(history).is_err());
     }
+
     fn sample() -> Round {
         let parent = [[0, 1, 2]; 6];
         let seeds = std::array::from_fn(|i| {
@@ -276,11 +271,7 @@ mod tests {
             p
         });
         Round {
-            context: Context {
-                parent,
-                seeds,
-                support: None,
-            },
+            context: Context { parent, seeds },
             first: [[1, 1]; 6],
             second: [Some([2, 2]), Some([1, 1]), Some([0, 0]), None, None, None],
             challenge: Some([[4, 4], [1, 1]]),
